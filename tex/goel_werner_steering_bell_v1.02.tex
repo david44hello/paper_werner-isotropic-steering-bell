@@ -1,0 +1,1435 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,bm,booktabs,array,multirow,placeins,tabularx}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{decorations.pathreplacing,patterns}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Werner and Isotropic States Separate Quantum Steering from General-Measurement Bell Nonlocality in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{breakhead}{8pt}{6pt}{\itshape}{}{\bfseries}{.}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakhead}
+\newtheorem{openquestion}[theorem]{Open Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\interior}{int}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\LPOVM}{\mathcal{L}_{\mathrm{POVM}}}
+\newcommand{\bvec}[1]{\mathbf{#1}}
+
+\title[Werner and Isotropic States Separate Steering from Bell Nonlocality]{Werner and Isotropic States Separate\\ Quantum Steering from General-Measurement\\ Bell Nonlocality in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81P40; Secondary 81P15, 81P45, 46B07}
+\keywords{Werner states, isotropic states, quantum steering, Bell nonlocality, positive operator-valued measures, local hidden-variable models, Grothendieck constant}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.35\baselineskip}
+
+\begin{abstract}
+We prove that quantum steering and Bell nonlocality under general quantum measurements (POVMs) strictly separate inside both the bipartite Werner and isotropic families in every local dimension $d \ge 2$. More generally, every full-rank bipartite state on the general-measurement steering boundary whose pure local hidden-state ensembles do not concentrate excessively near hyperplanes lies strictly in the interior of the Bell-local set; compact unitary averaging yields threshold-free separation for both symmetric families without requiring prior knowledge of the unknown higher-dimensional isotropic steering thresholds. Quantitatively, explicit single-copy local hidden-variable models surpass Werner's $1989$ bound $1 - 1/d$ in every $d \ge 3$ by a uniform fraction at least $1/882$ of the remaining interval $[1 - 1/d, 1]$ for projective-versus-general measurements (and by an explicit positive margin for general measurements on both sides). We also construct a purely analytic two-qutrit projective model past $0.689$, and elevate two-qubit general-measurement Bell locality from visibility $1/2$ to above $0.5609$.
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}\label{sec:intro}
+
+Quantum correlations form a strict three-tier hierarchy: entanglement, Einstein--Podolsky--Rosen (EPR) steering, and Bell nonlocality~\cite{Bell1964,Brunner2014,Cavalcanti2017,Schrodinger1935,Uola2020}. In his landmark $1989$ paper, Werner~\cite{Werner1989} introduced the $U \otimes U$-invariant family of $d \times d$ states
+\begin{equation}\label{eq:werner-def}
+  W_d(\eta) = (1 - \eta)\frac{I}{d^2} + \eta\,\frac{I - F}{d(d - 1)}, \qquad \eta \in [0, 1],
+\end{equation}
+where $F$ denotes the swap operator on $\C^d \otimes \C^d$, and constructed an explicit local hidden-variable (LHV)---in fact, local hidden-state (LHS)---model for all projective measurements (PVMs) up to $\eta = 1 - 1/d$. Because $W_d(\eta)$ is entangled for $\eta > 1/(d+1)$, this established the strict inequivalence of entanglement and projective Bell nonlocality (see~\cite{Almeida2007,Augusiak2014} for broader noise-robustness results). Wiseman, Jones, and Doherty~\cite{Wiseman2007} subsequently proved that $s_p^{\mathrm{W}} = 1 - 1/d$ is the exact projective steering threshold of $W_d(\eta)$ for every $d \ge 2$, and that $s_p^{\mathrm{iso}} = (H_d - 1)/(d - 1)$ with $H_d = \sum_{k=1}^d 1/k$ is the exact projective steering threshold of the $d$-dimensional $U \otimes \overline{U}$-invariant isotropic states
+\begin{equation}\label{eq:iso-def}
+  I_d(\eta) = (1 - \eta)\frac{I}{d^2} + \eta\,\Phi, \qquad \eta \in [0, 1],
+\end{equation}
+where $\Phi = |\Phi^+\rangle\langle\Phi^+|$ is the projector onto $|\Phi^+\rangle = d^{-1/2}\sum_{k=1}^d |kk\rangle$. Following the two-qubit literature, for $d = 2$ we write $v = \eta \in [0, 1]$ for the singlet visibility, so $W_2(v) = W_2(\eta) = (1 - v)I/4 + v|\Psi^-\rangle\langle\Psi^-|$ with $|\Psi^-\rangle = (|01\rangle - |10\rangle)/\sqrt{2}$, which is locally unitarily equivalent to $I_2(v)$ via $I \otimes \mathrm{i}\sigma_y$.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \definecolor{unsteer}{RGB}{198,232,204}
+  \definecolor{newlocal}{RGB}{24,122,62}
+  \definecolor{opengray}{RGB}{232,235,240}
+  \definecolor{bellred}{RGB}{236,184,184}
+
+  \def\W{12.8}
+  \def\hB{0.62}
+
+  \node[anchor=south, font=\footnotesize\bfseries] at ({\W/2}, 3.82) {(a) Two-qubit Werner states $W_2(v)$: general-measurement Bell locality before and after this work};
+
+  \begin{scope}[shift={(0.0, 3.30)}]
+    \draw[fill=unsteer, draw=black!55, thin] (0.00, 0) rectangle (0.32, 0.22);
+    \node[anchor=west] at (0.38, 0.11) {Unsteerable};
+    \draw[fill=newlocal, draw=black!55, thin] (2.95, 0) rectangle (3.27, 0.22);
+    \node[anchor=west] at (3.33, 0.11) {\textbf{New Bell-local (this paper)}};
+    \draw[fill=opengray, draw=black!55, thin] (8.55, 0) rectangle (8.87, 0.22);
+    \node[anchor=west] at (8.93, 0.11) {Open};
+    \draw[fill=bellred, draw=black!55, thin] (10.35, 0) rectangle (10.67, 0.22);
+    \fill[pattern=north east lines, pattern color=red!55!black!45] (10.35, 0) rectangle (10.67, 0.22);
+    \node[anchor=west] at (10.73, 0.11) {Bell-nonlocal};
+  \end{scope}
+
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.15, 2.12) {Before};
+  \fill[unsteer] (0, 1.81) rectangle ({0.50*\W}, {1.81+\hB});
+  \fill[opengray] ({0.50*\W}, 1.81) rectangle ({0.6961*\W}, {1.81+\hB});
+  \fill[bellred] ({0.6961*\W}, 1.81) rectangle (\W, {1.81+\hB});
+  \fill[pattern=north east lines, pattern color=red!55!black!45] ({0.6961*\W}, 1.81) rectangle (\W, {1.81+\hB});
+  \draw[black!70, thin] (0, 1.81) rectangle (\W, {1.81+\hB});
+  \draw[black!60, densely dotted, thick] ({0.68925*\W}, 1.81) -- ({0.68925*\W}, {1.81+\hB});
+  \draw[blue!55!black, densely dashed, thick] ({0.4167*\W}, 1.81) -- ({0.4167*\W}, {1.81+\hB});
+  \draw[blue!55!black, densely dotted, thick] ({0.4583*\W}, 1.81) -- ({0.4583*\W}, {1.81+\hB});
+  \node[anchor=center, text=black!85] at ({0.20*\W}, 2.12) {Unsteerable $[0, \tfrac{1}{2}]$~\cite{Renner2024,ZhangChitambar2024}};
+  \node[anchor=south east, font=\fontsize{6.0}{6.8}\selectfont, text=blue!55!black] at ({0.415*\W}, {1.81+\hB+0.05}) {$\frac{5}{12}$~\cite{Barrett2002}};
+  \node[anchor=north, font=\fontsize{6.0}{6.8}\selectfont, text=blue!55!black] at ({0.445*\W}, 1.76) {$0.458$~\cite{Designolle2023}};
+  \node[anchor=center, align=center, font=\fontsize{5.9}{6.7}\selectfont, text=black!70] at ({0.598*\W}, 2.12) {Open\\(no steerable local)};
+  \node[anchor=center, text=red!60!black, fill=bellred!85, inner sep=1pt] at ({0.848*\W}, 2.12) {Bell violation~\cite{Designolle2023}};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=newlocal] at (-0.15, 0.90) {After};
+  \fill[unsteer] (0, 0.59) rectangle ({0.50*\W}, {0.59+\hB});
+  \fill[newlocal] ({0.50*\W}, 0.59) rectangle ({0.56095*\W}, {0.59+\hB});
+  \fill[opengray] ({0.56095*\W}, 0.59) rectangle ({0.6961*\W}, {0.59+\hB});
+  \fill[bellred] ({0.6961*\W}, 0.59) rectangle (\W, {0.59+\hB});
+  \fill[pattern=north east lines, pattern color=red!55!black!45] ({0.6961*\W}, 0.59) rectangle (\W, {0.59+\hB});
+  \draw[black!70, thin] (0, 0.59) rectangle (\W, {0.59+\hB});
+  \draw[black!60, densely dotted, thick] ({0.68925*\W}, 0.59) -- ({0.68925*\W}, {0.59+\hB});
+  \node[anchor=center, text=black!85] at ({0.25*\W}, 0.90) {Unsteerable $[0, \tfrac{1}{2}]$};
+  \node[anchor=center, text=white, font=\fontsize{5.8}{6.6}\selectfont\bfseries] at ({0.5305*\W}, 0.90) {NEW};
+  \node[anchor=center, text=black!65] at ({0.628*\W}, 0.90) {Open};
+  \node[anchor=center, text=red!60!black, fill=bellred!85, inner sep=1pt] at ({0.848*\W}, 0.90) {$[0.6961, 1]$};
+
+  \draw[black!85, dashed, thick] ({0.50*\W}, 0.44) -- ({0.50*\W}, 2.78);
+  \node[anchor=south, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=black!85] at ({0.50*\W}, 2.80) {Steering threshold $v = 1/2$};
+
+  \draw[->, black!75, thick] (0, 0.35) -- ({\W+0.25}, 0.35) node[right] {$v$};
+  \foreach \val/\lbl in {0/$0$, 0.50/$\mathbf{\frac{1}{2}}$, 0.6961/$0.6961$, 1.0/$1$} {
+    \draw[black!75, thin] ({\val*\W}, 0.35) -- ({\val*\W}, 0.26);
+    \node[anchor=north, font=\fontsize{6.4}{7.2}\selectfont] at ({\val*\W}, 0.24) {\lbl};
+  }
+  \draw[black!75, thin] ({0.3333*\W}, 0.35) -- ({0.3333*\W}, 0.26);
+  \node[anchor=north, font=\fontsize{6.2}{7.0}\selectfont, text=black!75] at ({0.3333*\W}, 0.24) {$\frac{1}{3}$ (sep.)};
+  \draw[newlocal, thick] ({0.56095*\W}, 0.35) -- ({0.56095*\W}, 0.26);
+  \node[anchor=north west, font=\fontsize{6.4}{7.2}\selectfont\bfseries, text=newlocal] at ({0.548*\W}, 0.24) {$0.56095$};
+  \node[anchor=south, font=\fontsize{5.9}{6.7}\selectfont, text=black!65] at ({0.68925*\W}, {0.59+\hB+0.09}) {PVM $0.689$~\cite{Eriksson2026}};
+\end{tikzpicture}
+
+\vspace{0.20cm}
+
+\begin{tikzpicture}[font=\scriptsize]
+  \definecolor{unsteer}{RGB}{198,232,204}
+  \definecolor{newlocal}{RGB}{24,122,62}
+  \definecolor{opengray}{RGB}{232,235,240}
+
+  \def\W{12.8}
+  \def\hB{0.62}
+
+  \node[anchor=south, font=\footnotesize\bfseries] at ({\W/2}, 2.98) {(b) Higher-dimensional Werner states $W_d(\eta)$ ($d \ge 3$): Bell locality past $1 - 1/d$ (schematic)};
+
+  \node[anchor=east, font=\scriptsize\bfseries] at (-0.15, 2.02) {Before};
+  \fill[unsteer] (0, 1.71) rectangle ({0.46*\W}, {1.71+\hB});
+  \fill[opengray] ({0.46*\W}, 1.71) rectangle (\W, {1.71+\hB});
+  \draw[black!70, thin] (0, 1.71) rectangle (\W, {1.71+\hB});
+  \node[anchor=center, align=center, text=black!85, font=\fontsize{6.0}{6.8}\selectfont] at ({0.23*\W}, 2.02) {Unsteerable $[0, 1 - 1/d]$~\cite{Werner1989,Wiseman2007,ZhangChen2026}};
+  \node[anchor=center, align=center, text=black!70, font=\fontsize{5.9}{6.7}\selectfont] at ({0.73*\W}, 2.02) {Open $(1 - 1/d, 1]$\\(no all-PVM single-copy model past $1 - 1/d$)};
+
+  \node[anchor=east, font=\scriptsize\bfseries, text=newlocal] at (-0.15, 0.94) {After};
+  \fill[unsteer] (0, 0.63) rectangle ({0.46*\W}, {0.63+\hB});
+  \fill[newlocal] ({0.46*\W}, 0.63) rectangle ({0.72*\W}, {0.63+\hB});
+  \fill[opengray] ({0.72*\W}, 0.63) rectangle (\W, {0.63+\hB});
+  \draw[black!70, thin] (0, 0.63) rectangle (\W, {0.63+\hB});
+  \node[anchor=center, text=black!85, font=\fontsize{6.0}{6.8}\selectfont] at ({0.23*\W}, 0.94) {Unsteerable $[0, 1 - 1/d]$};
+  \node[anchor=center, text=white, font=\fontsize{6.0}{6.8}\selectfont\bfseries] at ({0.59*\W}, 0.94) {NEW Bell-local};
+  \node[anchor=center, text=black!65, font=\fontsize{6.0}{6.8}\selectfont] at ({0.86*\W}, 0.94) {Open (incl.\ $W_3(1)$)};
+
+  \draw[black!85, dashed, thick] ({0.46*\W}, 0.44) -- ({0.46*\W}, 2.60);
+  \node[anchor=south, font=\fontsize{6.3}{7.1}\selectfont\bfseries, text=black!85] at ({0.46*\W}, 2.62) {Steering boundary $s^{\mathrm{W}} = 1 - 1/d$};
+
+  \draw[->, black!75, thick] (0, 0.35) -- ({\W+0.25}, 0.35) node[right] {$\eta$};
+  \draw[black!75, thin] (0, 0.35) -- (0, 0.26);
+  \node[anchor=north, font=\fontsize{6.3}{7.1}\selectfont] at (0, 0.24) {$0$};
+  \draw[black!75, thin] ({0.46*\W}, 0.35) -- ({0.46*\W}, 0.26);
+  \node[anchor=north, font=\fontsize{6.3}{7.1}\selectfont\bfseries] at ({0.46*\W}, 0.24) {$1 - 1/d$};
+  \draw[black!75, thin] (\W, 0.35) -- (\W, 0.26);
+  \node[anchor=north, font=\fontsize{6.3}{7.1}\selectfont] at (\W, 0.24) {$1$};
+
+  \draw[newlocal, thick, decorate, decoration={brace, amplitude=3.5pt, mirror}] ({0.46*\W+0.04}, -0.14) -- ({0.72*\W-0.04}, -0.14);
+  \node[anchor=north, align=center, font=\fontsize{6.0}{7.0}\selectfont, text=newlocal!90!black] at ({0.50*\W}, -0.32)
+    {\textbf{All $d \ge 3$:} all-POVM strictly $> 1 - 1/d$; $\mathrm{PVM}\times\mathrm{POVM}$ $\ge 1/882$ of $[1-1/d, 1]$;\\
+     $\mathrm{PVM}\times\mathrm{PVM}$ $(1-1/d)/363$ of $[1-1/d, 1]$; \textbf{$d = 3$ analytic $\mathrm{PVM}\times\mathrm{PVM}$:} $\eta > 0.68902$ ($6.71\%$).};
+\end{tikzpicture}
+\caption{Before-and-after overview of single-copy Bell locality past the exact steering boundary. \textbf{(a)}~Two-qubit Werner states $W_2(v)$ under arbitrary POVMs: prior models reached only the steering threshold $v = 1/2$~\cite{Renner2024,ZhangChitambar2024} (with earlier pre-2024 bounds at $5/12$~\cite{Barrett2002} and $0.4583$~\cite{Designolle2023}; $v = 1/3$ is the separability threshold), whereas this paper certifies all-POVM Bell locality across the steerable interval $(1/2, 0.56095466]$. \textbf{(b)}~Higher-dimensional Werner states $W_d(\eta)$ ($d \ge 3$, schematic horizontal scale on the steerable interval $(1 - 1/d, 1]$): previously, no single-copy model covering all projective measurements was known past Werner's $1989$ threshold $1 - 1/d$, whereas this paper establishes strict all-POVM separation past $1 - 1/d$, uniform fractional projective-versus-general and projective-versus-projective margins for all $d \ge 3$, and a purely analytic two-qutrit projective model past $\eta = 0.68902$ (analogous strict separation and relative margins above $s$ and $s_p^{\mathrm{iso}}$ hold for isotropic states $I_d(\eta)$, which also admit high-visibility Bell violations via two-qubit-subspace CHSH tests).}
+\label{fig:overview}
+\end{figure}
+
+Extending local models from projective measurements to arbitrary positive operator-valued measures (POVMs), and separating quantum steering from general-measurement Bell nonlocality within canonical symmetric families, has remained substantially harder. Two central barriers stand out.
+
+\begin{enumerate}
+  \item \textbf{Two-qubit Werner states ($d = 2$) under general measurements.} For projective measurements, the correspondence with the three-dimensional Grothendieck constant $K_G(3)$~\cite{Acin2006} and algorithmic polytope constructions~\cite{Designolle2023,Eriksson2026,Hirsch2017} pushed the projective Bell-locality threshold $v_{\mathrm{PVM}}(2)$ of $W_2(v)$ well past the steering threshold $v = 1/2$, reaching $v_{\mathrm{PVM}}(2) \ge 0.6829$~\cite{Hirsch2017}, $v_{\mathrm{PVM}}(2) \ge 0.68745$ ($\approx 0.6875$, more precisely $0.68745831\ldots$)~\cite{Designolle2023}, and recently $v_{\mathrm{PVM}}(2) \ge 0.68925$ via an exact $\mathbb{Q}(\sqrt{5})$ certificate by Eriksson~\cite{Eriksson2026}, while Bell violations are known down to $v \approx 0.6961$~\cite{Designolle2023} (improving on $0.6964$~\cite{Divianszky2017} and $0.7056$~\cite{Vertesi2008}). By contrast, for arbitrary POVMs, Barrett's explicit model~\cite{Barrett2002} reached $v = 5/12 \approx 0.4167$, and combining projective LHV bounds with the optimal one-sided qubit POVM-to-projective simulation shrinkage $\eta_{\mathrm{sim}} = \sqrt{2/3}$~\cite{Hirsch2017,Oszmaniec2017} applied on both sides (shrinking visibility by $\eta_{\mathrm{sim}}^2 = 2/3$) yielded general-measurement Bell-locality lower bounds $v_{\mathrm{POVM}}(2) \ge 0.4553$~\cite{Hirsch2017} and $v_{\mathrm{POVM}}(2) \ge 0.4583$~\cite{Designolle2023}---all strictly below the steering threshold $v = 1/2$. As Designolle et al.~\cite{Designolle2023} noted, ``the range concerning the nonlocality threshold of two-qubit Werner states under general (not necessarily projective) measurements remains indeed wide open.'' While Quintino et al.~\cite{Quintino2015} demonstrated that steering and general-measurement Bell nonlocality separate in general via asymmetric noise-embedded states (and related constructions showed that measurement incompatibility alone does not imply Bell violation~\cite{Bene2018,Hirsch2018}), no steerable Werner state was known to admit an all-POVM LHV model. Recently, Zhang and Chitambar~\cite{ZhangChitambar2024} and Renner~\cite{Renner2024} resolved Open Quantum Problem~39~\cite{Werner2017OQP39} for two-qubit steering by proving that $W_2(v)$ admits an all-POVM LHS model up to $v = 1/2$, lifting the known all-POVM LHV lower bound to $v = 1/2$; as Zhang and Chitambar~\cite{ZhangChitambar2024} emphasized, ``when $r > 1/2$ [in their notation for $v$] it remains an open question whether PVMs and POVMs are equally powerful for realizing Bell nonlocality.''
+
+\begin{table}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.95cm} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{2.90cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{State} & \textbf{Measurements ($A \times B$)} & \textbf{Steering ($s_p$ / $s$)} & \textbf{Prior / Implied LHV Bound} & \textbf{Proven Bell-Locality Bound (This Work)} & \textbf{Proof Method} \\
+\midrule
+$W_2(v)$ & POVM $\times$ POVM ($G \times G$) & $s = 1/2$ & $1/2$~\cite{Renner2024,ZhangChitambar2024} & $\bm{v > 0.56095466}$ ($R_2$) & Nested tetrahedral-cap lift (\S\ref{sec:qubit}) \\
+$W_2(v)$ & POVM $\times$ $T$ ($G \times T$) & $s = 1/2$ & $1/2$~\cite{Renner2024,ZhangChitambar2024} & $\bm{v > 0.56765578}$ ($U(R_1)$) & Nested lift $U(R_1)$ (\S\ref{sec:qubit}) \\
+$W_2(v)$ & $T \times T$ (ternary/coplanar) & $s = 1/2$ & $0.5169$ ($\sqrt{3}/2$ sim.~\cite{Hirsch2017,Oszmaniec2017} $+$~\cite{Eriksson2026}) & $\bm{v > 0.57519236}$ ($U(U(R_0))$) & Exact $2$-branch optimum (\S\ref{sec:qubit}) \\
+$W_2(v)$ & POVM $\times$ PVM ($G \times B$) & $s = 1/2$ & $0.5627$ (\cite{Hirsch2017,Oszmaniec2017} $+$~\cite{Eriksson2026}) & $\bm{v > 0.60428905}$ ($R_1$); $>0.61674569$ ($T{\times}B$) & One-sided cap / ternary lift (\S\ref{sec:qubit}) \\
+\midrule
+$W_3(\eta)$ & PVM $\times$ PVM & $s_p = 2/3$ & $2/3$~\cite{Werner1989} & $\bm{\eta > 0.68902}$ ($\frac{34204870000}{49642589019}$) & Simplex proj.\ $+$ harmonic rem.\ (\S\ref{sec:qutrit}) \\
+$W_3(\eta)$ & PVM $\times$ POVM & $s = 2/3$ & $2/3$~\cite{Werner1989,ZhangChen2026} & $\bm{\eta > 0.66863}$ ($\varepsilon = 0.0081$) & Conditional Haar clipping (\S\ref{subsec:pvm-povm}) \\
+$W_3(\eta)$ & POVM $\times$ POVM & $s = 2/3$ & $2/3$~\cite{ZhangChen2026} & $\bm{\eta > \frac{2}{3} + 4.4\times 10^{-7}}$ & Whitening $+$ Haar clipping (\S\ref{subsec:povm-povm}) \\
+\midrule
+$W_d$ ($d{\ge}3$) & PVM $\times$ PVM & $s_p = 1 - 1/d$ & $1 - 1/d$~\cite{Werner1989} & $\bm{(1 - 1/d)(1 + \frac{1}{363 d})}$ & Symmetric clip $+$ Krivine (\S\ref{subsec:pvm-general}) \\
+$W_d$ ($d{\ge}3$) & PVM $\times$ POVM & $s = 1 - 1/d$ & $1 - 1/d$~\cite{Werner1989,ZhangChen2026} & $\bm{(1 - 1/d)(1 + \frac{1}{588 d})}$ & Uniform $\ge 1/882$ of $[1{-}1/d,1]$ (\S\ref{subsec:pvm-povm}) \\
+$W_d$ ($d{\ge}3$) & POVM $\times$ POVM & $s = 1 - 1/d$ & $1 - 1/d$~\cite{ZhangChen2026} & $\bm{(1 - 1/d)(1 + \frac{1}{81920 d^7})}$ & Self-contained analytic (\S\ref{sec:prelim}--\S\ref{sec:highd}) \\
+\midrule
+$I_d$ ($d{\ge}3$) & PVM $\times$ PVM & $s_p = (H_d{-}1)/(d{-}1)$ & $s_p$~\cite{Almeida2007,Wiseman2007} & $\bm{s_p(1 + \frac{1}{363 d})}$ & Purely analytic (\S\ref{subsec:pvm-general}) \\
+$I_d$ ($d{\ge}3$) & PVM $\times$ POVM & $s_p = (H_d{-}1)/(d{-}1)$ & $s_p$~\cite{Almeida2007,Wiseman2007} & $\bm{s_p(1 + \frac{1}{588 d})}$ & Purely analytic (\S\ref{subsec:pvm-povm}) \\
+$I_d$ ($d{\ge}2$) & POVM $\times$ POVM & $s = \frac{5}{12}$ ($d{=}3$); true $s$ ($d{\ge}4$) & $\frac{5}{12}$ ($d{=}3$~\cite{Ruddiman2026}); $\tilde{p}_\phi$~\cite{Almeida2007} & $\bm{s(1 + \frac{1}{81920 d^7})}$ ($d{\ge}3$); $\bm{v > 0.56095}$ ($I_2{\cong}W_2$) & Threshold-free compact avg.\ (\S\ref{sec:interior}--\S\ref{sec:highd}) \\
+\midrule
+Full-rank $\rho$ & Arbitrary settings, Borel outcomes & Steering bdry. & --- & $\bm{\rho \in \interior(\LPOVM)}$ & Uniform $o(\sqrt{r})$ small-overlap / $L^2$ (\S\ref{sec:interior}) \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of proven lower bounds on single-copy Bell-locality thresholds across measurement classes and local dimensions ($s_p$: projective steering threshold; $s$: all-POVM steering threshold; $\tilde{p}_\phi = (3d-1)(d-1)^{d-1}/[(d+1)d^d]$~\cite{Almeida2007}). For $d \ge 3$, prior bounds refer to models covering all projective measurements (arbitrary numbers of settings); fixed-setting models appear in~\cite{CabanMohsin2026,Loubenets2026}. Implied two-qubit bounds for $T \times T$, $G \times B$, and $T \times B$ ($0.5969$) combine the $\sqrt{2/3}$ and $\sqrt{3}/2$ simulation factors of Hirsch et al.~\cite[Lemmas~2 and~6]{Hirsch2017} and Oszmaniec et al.~\cite{Oszmaniec2017} with Eriksson's projective record $0.68925$~\cite{Eriksson2026}.}
+\label{tab:summary}
+\end{table}
+
+  \item \textbf{Higher-dimensional Werner and isotropic states ($d \ge 3$).} Very recently, Zhang and Chen~\cite{ZhangChen2026} extended the exact all-POVM steering bound $s^{\mathrm{W}} = 1 - 1/d$ to Werner states in every dimension $d \ge 2$, and Ruddiman~\cite{Ruddiman2026} proved that two-qutrit isotropic states $I_3(\eta)$ admit an all-POVM Haar LHS model up to their projective threshold $s^{\mathrm{iso}}(3) = 5/12$ (for all $d \ge 3$, Almeida et al.~\cite{Almeida2007} constructed explicit projective and all-POVM local models for $I_d(\eta)$ up to $(H_d - 1)/(d - 1)$ and $(3d - 1)(d - 1)^{d-1}/[(d + 1)d^d]$, respectively). While fixed-setting Bell locality has been studied for higher-dimensional Werner states---including two-setting three-outcome CGLMP locality for two-qutrit Werner states by Caban and Mohsin~\cite{CabanMohsin2026} and fixed $S_1 \times S_2$-setting locality bounds by Loubenets~\cite{Loubenets2026}---for all $d \ge 3$ no single-copy LHV model covering \emph{all projective measurements} (with arbitrary numbers of settings) was previously known beyond Werner's $1989$ threshold $\eta = 1 - 1/d$: the Grothendieck $K_G(3)$ reduction relies on traceless dichotomic Pauli observables on $\C^2$, and algorithmic polytope approaches~\cite{Cavalcanti2016,Designolle2023,Hirsch2016} face steep dimensional growth already at $d = 3$. In particular, no single-copy Bell violation is known for the normalized rank-three two-qutrit antisymmetric state $W_3(1) = (I - F)/6$~\cite{Augusiak2014,Brunner2014}, and the exact all-POVM steering threshold of isotropic states $I_d(\eta)$ remains unknown for $d \ge 4$.
+\end{enumerate}
+
+\subsection{Main Results}\label{subsec:main-results}
+
+We resolve these separation and higher-dimensional locality questions through two complementary analytical mechanisms: (i) a \emph{general perturbative extrapolation--clipping--Krivine repair} method operating directly on Haar-regular LHS boundaries in arbitrary dimension $d \ge 2$, and (ii) a \emph{two-stage nested POVM-elevation} theorem for qubits that bypasses two-sided POVM-to-projective shrinkage completely. Every result below holds in the standard single-copy bipartite Bell scenario (local settings, no communication, no postselection, no auxiliary entanglement) and is self-contained. For the quantitative qubit bounds, Appendix~\ref{app:verify} derives an elementary exact-integer whole-sphere projective certificate $v_{\mathrm{PVM}}(2) \ge R_0 = 0.6888$ directly from the publicly available $1{,}442$-vertex certificate data of Eriksson~\cite{Eriksson2026} (which itself certifies $v_{\mathrm{PVM}}(2) \ge 0.68925$ over $\mathbb{Q}(\sqrt{5})$), without relying on any external computer-assisted theorem or claiming a new projective record.
+
+Our results are summarized in four main theorems (Figure~\ref{fig:overview} and Table~\ref{tab:summary}):
+
+\begin{theorem}[Topological Interiority and Threshold-Free Symmetric Separation; \S\ref{sec:prelim}--\S\ref{sec:interior}]\label{thm:interior}
+Let $\rho > 0$ be a full-rank bipartite state on $\C^m \otimes \C^n$ lying on the boundary of the set unsteerable from Alice to Bob under arbitrary POVMs. If every finite family of Alice POVMs admits a pure LHS ensemble $\mu$ on Bob's rank-one projections $x$ satisfying a uniform small-overlap bound $\mu\{x : \langle u, x u \rangle < r\} \le \Omega(r) = o(\sqrt{r})$ as $r \downarrow 0$ for all unit vectors $u \in \C^n$, with $\Omega$ independent of both the finite family and $u$ (geometrically, $\{x : \langle u, x u \rangle < r\}$ is a spherical cap on the Bloch sphere for $n = 2$ and a neighborhood of the projective hyperplane $u^\perp$ in $\CP^{n-1}$ for $n \ge 3$), then $\rho$ lies strictly in the topological interior $\interior(\LPOVM)$ of the all-POVM Bell-local set in Hermitian trace-one space, and $\rho(t) = (1 + t)\rho - t\rho_A \otimes \rho_B$ is steerable yet all-POVM Bell-local for all sufficiently small $t > 0$---for arbitrary index sets of settings and standard Borel outcome spaces. In particular, both $W_d(\eta)$ and $I_d(\eta)$ strictly separate quantum steering from all-POVM Bell nonlocality at their true all-POVM steering thresholds $s$ in every dimension $d \ge 2$.
+\end{theorem}
+
+The small-overlap hypothesis of Theorem~\ref{thm:interior} holds in particular for any single shared $L^2(\mathrm{Haar})$ density or any family-uniform $L^p(\mathrm{Haar})$ density bound with $p > 2$; compact finite-unitary averaging yields the linear bound $\Omega(r) = (d - 1)r$ at the true threshold $s$ for both $W_d(\eta)$ and $I_d(\eta)$ without requiring prior knowledge of $s$ for $d \ge 4$ (with $s^{\mathrm{iso}}(3) = 5/12$ recently established in~\cite{Ruddiman2026}), while Section~\ref{subsec:gaussian} gives a self-contained rederivation of the Gaussian-update construction~\cite{ZhangChen2026} proving $s^{\mathrm{W}} = 1 - 1/d$.
+
+\begin{theorem}[Uniform Fractional Separation Beyond Werner's $1989$ Bound in Every $d \ge 3$; \S\ref{sec:highd} and \S\ref{subsec:pvm-general}]\label{thm:highd}
+For every local dimension $d \ge 3$, let $s_p$ denote the exact projective steering threshold ($s_p^{\mathrm{W}} = 1 - 1/d$ for $W_d(\eta)$ and $s_p^{\mathrm{iso}} = (H_d - 1)/(d - 1)$ for $I_d(\eta)$) and let $s$ denote the true all-POVM steering threshold. Then both $W_d(\eta)$ and $I_d(\eta)$ admit single-copy Bell-local models:
+\begin{enumerate}
+  \item for all projective measurements on one side against arbitrary POVMs on the other at $\eta = s_p\big(1 + \frac{1}{588 d}\big)$, and for projective measurements on both sides at $\eta = s_p\big(1 + \frac{1}{363 d}\big)$;
+  \item for arbitrary POVMs on both sides at $\eta = s\big(1 + \frac{1}{81920 d^7}\big)$.
+\end{enumerate}
+For $d = 3$ Werner states, optimized parameters further establish Bell locality at $\eta > 0.66863$ (projective vs.\ arbitrary POVMs) and $\eta > \frac{2}{3} + 4.4\times 10^{-7}$ (arbitrary POVMs on both sides).
+\end{theorem}
+
+For Werner states, part~(1) of Theorem~\ref{thm:highd} covers a uniform constant fraction at least $1/882$ of the entire remaining physical interval $[1 - 1/d, 1]$ in every dimension $d \ge 3$ (with the projective-vs.-projective sharpening proved in Corollary~\ref{cor:pvm-general}).
+
+\begin{theorem}[Purely Analytic Two-Qutrit Projective Model at $\eta > 0.689$; \S\ref{sec:qutrit}]\label{thm:qutrit}
+For two-qutrit Werner states $W_3(\eta)$ ($d = 3$) under all projective measurements on both sides, there exists a purely analytic single-copy Bell-local model for every
+\[
+  0 \le \eta \le \frac{34204870000}{49642589019} > 0.68902268.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:qutrit} surpasses Werner's $1989$ bound $2/3$ by more than $0.0223$ ($6.7\%$ of the remaining interval $[2/3, 1]$ to the normalized antisymmetric projector $W_3(1)$), via Euclidean simplex projection and orthogonal removal of traceless quadratic harmonics.
+
+\begin{theorem}[Two-Qubit Nested POVM Elevation and Certified Hierarchy; \S\ref{sec:qubit} and Appendix~\ref{app:verify}]\label{thm:qubit}
+For two-qubit Werner states $W_2(v)$, let $B$ denote binary projective measurements, $T$ measurements with at most three outcomes together with all coplanar POVMs, and $G$ arbitrary POVMs. Define $M_b(R) = \frac{R(1/2 + b)}{R + b}$, $F(R) = M_{\sqrt{6}/4}(R)$, and $U(R) = M_{(1 + 2\sqrt{3})/4}(R)$. For every $R \in [0.55, 0.70]$ and any measurement class $\mathcal{Y}$ on the other party, any $B \times \mathcal{Y}$ local model at visibility $R$ lifts to $T \times \mathcal{Y}$ at $U(R)$ and to $G \times \mathcal{Y}$ at $F(R)$; at $R \in \{R_0, R_1\}$ with $R_0 = 0.6888$ and $R_1 = M_{17/20}(R_0) = \frac{23247}{38470}$, any $B \times \mathcal{Y}$ local model lifts to $G \times \mathcal{Y}$ at $M_{17/20}(R)$. Starting from the certified projective input $R_0 = 0.6888$ (Appendix~\ref{app:verify}), $W_2(v)$ admits single-copy Bell-local models up to:
+\begin{align*}
+  G \times G:\; & v = R_2 = \frac{627669}{1118930} > 0.56095466, &
+  G \times T:\; & v = U(R_1) > 0.56765578, \\
+  T \times T:\; & v = U(U(R_0)) > 0.57519236, &
+  G \times B:\; & v = R_1 > 0.60428905,
+\end{align*}
+and $T \times B$: $v = U(R_0) > 0.61674569$ (and equivalently with parties exchanged).
+\end{theorem}
+
+The map $U(R)$ is the exact optimum of the one-sided two-branch scheme of \S\ref{subsec:qubit-inclusion} for the class $T$ (\S\ref{subsec:two-planar}); inserting~\cite{Eriksson2026}'s $0.68925$ directly in place of our re-verified integer input $R_0 = 0.6888$ would raise $R_2$ slightly to $\approx 0.56107$. Both $R_2$ and the simpler planar bound $F(F(R_0)) > 0.54529738$ (\S\ref{subsec:qubit-summary} and Appendix~\ref{app:verify}) strictly surpass the ceiling $U(R_0\sqrt{2/3}) < 0.541494$ obtainable by combining one-sided $\sqrt{2/3}$ projective simulation with a single stage of this elevation map (\S\ref{subsec:qubit-summary}).
+
+\paragraph{\textbf{Scope.}}
+Theorem~\ref{thm:qubit} narrows the open two-qubit general-measurement range~\cite{Designolle2023} to $[0.56095, 0.6961]$ without deciding whether $v_{\mathrm{POVM}}(2) = v_{\mathrm{PVM}}(2)$~\cite{ZhangChitambar2024} (Open Question~\ref{oq:equal-power}); Open Quantum Problem~39~\cite{Werner2017OQP39} concerned the steering threshold $1/2$, settled in~\cite{Renner2024,ZhangChitambar2024}. For isotropic states $I_d(\eta)$ with $d \ge 4$, the all-POVM bound yields an explicit relative margin above the unknown threshold $s$ (while $s^{\mathrm{iso}}(3) = 5/12$~\cite{Ruddiman2026} makes $d = 3$ explicit as well), whereas all projective-vs.-all-POVM, projective-vs.-projective, and Werner bounds are fully explicit.
+
+\FloatBarrier
+\section{Measurements and the Steering Thresholds}\label{sec:prelim}
+
+\subsection{Local models}\label{subsec:local-models}
+
+We first work with finite families of finite-outcome measurements; Section~\ref{subsec:borel} extends all models to arbitrary sets of settings and standard Borel outcome spaces. A POVM is a collection of positive semidefinite operators (effects) summing to the identity. A projective measurement (PVM) has mutually orthogonal projections as effects. Any spectral refinement of a measurement can always be followed by local coarse-graining (merging) of its outcomes.
+
+For a bipartite state $\rho$ on $\C^m \otimes \C^n$ and measurements $(E_i)$ on Alice and $(B_j)$ on Bob, suppress the setting indices and write
+\[
+  a_i = \Tr(\rho_A E_i), \qquad b_j = \Tr(\rho_B B_j), \qquad P_{ij} = \Tr[\rho(E_i \otimes B_j)].
+\]
+A Bell-local model realizes $P_{ij} = \E[f_i g_j]$ for every pair of settings on a common probability space, with local probability vectors $(f_i)$ and $(g_j)$ depending only on the hidden variable and the respective local setting. An Alice-to-Bob local hidden-state (LHS) model requires
+\[
+  \Tr_A[\rho(E_i \otimes I)] = \int f_i(x)\,x\,d\mu(x),
+\]
+where $x$ ranges over rank-one projections on Bob's space. Mixed hidden states can be refined spectrally and any extra randomization averaged conditionally on $x$. The Born probabilities $g_j(x) = \Tr(B_j x)$ then yield a Bell-local model; the distinction we exploit throughout is that a Bell-local response $g_j$ may depend on the entire measurement containing $B_j$, rather than solely on the individual effect $B_j$.
+
+Both the unsteerable set and the Bell-local set $\LPOVM$ are convex and closed. For each finite experiment, the local correlations form the convex hull of finitely many deterministic tables~\cite{Fine1982}, and the LHS assemblages form the convex hull of the compact set of pure hidden states paired with deterministic Alice tables. Taking preimages under the corresponding linear maps and intersecting over all finite experiments proves convexity and closure.
+
+\subsection{Projective tests on the two symmetric lines}\label{subsec:proj-tests}
+
+Recall $W_d(\eta)$ and $I_d(\eta)$ from~\eqref{eq:werner-def}--\eqref{eq:iso-def}; both have maximally mixed marginals $I/d$. We briefly review the projective steering thresholds~\cite{Almeida2007,Jones2007,Werner1989,Wiseman2007} in the normalization needed below (for explicit pre-2026 all-POVM isotropic bounds $\tilde{p}_\phi = (3d-1)(d-1)^{d-1}/[(d+1)d^d]$, see~\cite{Almeida2007}). In a Haar-random orthonormal basis, the squared coordinates of any fixed unit vector are uniform on the probability simplex (by normalizing independent exponential random variables). Their minimum has tail $(1 - dt)_+^{d-1}$ for $t \ge 0$ and mean $1/d^2$, where $z_+ = \max(z, 0)$. Inclusion--exclusion gives the mean maximum as
+\[
+  \sum_{k=1}^d (-1)^{k+1}\binom{d}{k}\int_0^1 (1 - kt)_+^{d-1}\,dt
+  = \frac{H_d}{d}, \qquad H_d = \sum_{k=1}^d \frac{1}{k},
+\]
+where the identity follows by expanding $[1 - (1 - u)^d]/u$ and integrating over $u \in [0, 1]$.
+
+For Werner states, measuring both parties in the same basis gives total matching probability $(1 - \eta)/d$; for isotropic states, measuring Bob in the conjugate basis gives $\eta + (1 - \eta)/d$. In any LHS model the first average is bounded below by the mean minimum and the second above by the mean maximum. Only finite settings are needed: weighted finite averages approximate the Haar basis averages uniformly over pure hidden states by uniform continuity on a compact product, so any strict violation persists in a finite test.
+
+Conversely, let Bob's hidden state $x$ be Haar-distributed. For a basis measurement, Alice chooses the outcome of least overlap in the Werner case, or greatest overlap in the conjugate basis in the isotropic case. Permutation symmetry sets every outcome probability to $1/d$; diagonal phase symmetry forces diagonal conditional states; and permuting the remaining axes equalizes the remaining diagonal entries. The selected diagonal entry of the normalized conditional state equals the corresponding mean extremum, matching the quantum conditional states exactly at
+\[
+  s_p^{\mathrm{W}} = 1 - \frac{1}{d}, \qquad s_p^{\mathrm{iso}} = \frac{H_d - 1}{d - 1}.
+\]
+Refining to bases covers degenerate PVMs as well. In particular, the all-POVM steering threshold $s$ satisfies $s \le s_p < 1$ on either line.
+
+\subsection{A common Haar ensemble for every Werner POVM}\label{subsec:gaussian}
+
+We give a self-contained one-page derivation of the Gaussian-update construction of Zhang and Chen~\cite{ZhangChen2026}. A finite step size $\beta_{\mathrm{G}} > 0$ yields an exact model at a slightly smaller visibility, and only probability measures on a compact space enter the limit.
+
+Refine Alice's POVM into rank-one effects $d p_i P_i$, where $\sum_i p_i P_i = I/d$ and $\sum_i p_i = 1$. At $\eta = (1 - 1/d) c_{\mathrm{G}}$ the target unnormalized conditional state is
+\[
+  \sigma_i = \frac{p_i}{d}\left[I + c_{\mathrm{G}}\left(\frac{I}{d} - P_i\right)\right].
+\]
+Let $\gamma$ be the standard circular complex Gaussian law on $\C^d$ with covariance $I$. Fix $\beta_{\mathrm{G}} > 0$. Draw a label $i$ with probability $p_i$ and a vector $Z$ from $\gamma$ conditioned on $\|P_i Z\|^2 < \beta_{\mathrm{G}}$, retaining the label $i$. Independently choose $N \in \mathbb{Z}_{\ge 0}$ with $\Prb(N = k) = (1 - e^{-\beta_{\mathrm{G}}})e^{-k\beta_{\mathrm{G}}}$. At each of the $N$ steps, draw $j$ independently with probability $p_j$ and an independent fair sign $\pm 1$, and update
+\[
+  Z \longleftarrow Z \pm \mathrm{i}\sqrt{\beta_{\mathrm{G}}}\,\frac{P_j Z}{\|P_j Z\|}.
+\]
+
+To verify the final marginal of $Z$, let $S$ be the initial unlabeled law and $T$ the single-step update on laws. For fixed $j$, a fresh Gaussian vector has independent exponential squared length and uniform phase along $P_j$. The update adds $\beta_{\mathrm{G}}$ to that squared length (since $|r \pm \mathrm{i}\sqrt{\beta_{\mathrm{G}}}|^2 = r^2 + \beta_{\mathrm{G}}$), shifts its phase by an angle depending on that length and the sign, and preserves all orthogonal components. Thus the updated law is $\gamma$ conditioned on $\|P_j Z\|^2 \ge \beta_{\mathrm{G}}$. Averaging over $j$ gives
+\[
+  \gamma = (1 - e^{-\beta_{\mathrm{G}}})S + e^{-\beta_{\mathrm{G}}} T\gamma.
+\]
+Iterating with vanishing residual mass proves that $Z \sim \gamma$ at the geometric stopping time $N$. Every positive-weight term in this mixture is absolutely continuous with respect to $\gamma$, so zero denominators occur with probability zero.
+
+Conditional on the initial label $i$, integrating the truncated exponential gives initial second moment $I - \beta_{\mathrm{G}} P_i / (e^{\beta_{\mathrm{G}}} - 1)$. Sign averaging adds $\beta_{\mathrm{G}} P_j$ to $Z Z^\dagger$ in expectation at each step with label $j$, so the mean increment per step is $\beta_{\mathrm{G}} I/d$. Using $\E N = 1/(e^{\beta_{\mathrm{G}}} - 1)$ yields
+\[
+  \E[Z Z^\dagger \mid i] = I + c_{\mathrm{G}}\left(\frac{I}{d} - P_i\right), \qquad c_{\mathrm{G}} = \frac{\beta_{\mathrm{G}}}{e^{\beta_{\mathrm{G}}} - 1}.
+\]
+Reweight the final joint law by $\|Z\|^2/d$ and project onto $x = Z Z^\dagger / \|Z\|^2$. The marginal on rays is Haar by unitary invariance, and the submeasure for label $i$ has first moment $\sigma_i$. Letting $\beta_{\mathrm{G}} \downarrow 0$, pass to simultaneous subsequential weak limits of the finitely many submeasures on compact projective space $\CP^{d-1}$. Their sum remains Haar and the moment identities pass to the limit $c_{\mathrm{G}} = 1$. Their Radon--Nikodym densities with respect to Haar give the response probabilities, so every Alice POVM shares the same Haar ensemble. Combined with Section~\ref{subsec:proj-tests}, this proves $s^{\mathrm{W}} = 1 - 1/d$.
+
+\section{From a Steering Boundary to the Interior of the Bell-Local Set}\label{sec:interior}
+
+Extrapolating an LHS model beyond the steering boundary can drive some of Bob's signed probabilities negative. We first exclude arbitrarily small Alice effects at a quadratic visibility cost, then clip Bob's negative probabilities, and finally cancel the resulting correlation and mean errors with a second local experiment. Theorem~\ref{thm:interior} holds because both repair costs vanish faster than the linear extrapolation gain.
+
+\subsection{Geometry and the small-overlap hypothesis}\label{subsec:cap-hyp}
+
+Let $\rho > 0$ lie on the boundary of the set unsteerable from Alice to Bob under all POVMs. Set $\sigma = \rho_A \otimes \rho_B$ and $\rho(t) = (1 + t)\rho - t\sigma$. The product state $\sigma$ lies in the interior of the separable set in Hermitian trace-one space: perturbing each marginal by small positive and negative multiples of a basis of traceless Hermitian matrices produces local states spanning the respective Hermitian spaces, whose pairwise products span the full bipartite Hermitian space and average to $\sigma$ with positive weights. Thus there is a separable ball $B(\sigma, r_0)$. Since separable states are unsteerable, no physical $\rho(t)$ with $t > 0$ can be unsteerable (otherwise $\rho$ would be interior by convexity). Positive definiteness guarantees that $\rho(t) \ge 0$ for all sufficiently small $t > 0$. Whenever any such $\rho(t)$ is Bell-local, the ball
+\[
+  \frac{\rho(t) + t B(\sigma, r_0)}{1 + t} = B\!\left(\rho, \frac{t r_0}{1 + t}\right)
+\]
+is Bell-local. It therefore suffices to achieve one strictly positive, measurement-independent extrapolation $t > 0$.
+
+Suppose that for every finite family of Alice POVMs there is a pure LHS ensemble $\mu$ on Bob's rays satisfying
+\begin{equation}\label{eq:cap-hyp}
+  \mu\{x : \langle u, x u \rangle < r\} \le \Omega(r), \qquad \Omega(r) = o(\sqrt{r}) \quad (r \downarrow 0),
+\end{equation}
+for every unit vector $u \in \C^n$ and $0 < r < 1$, with a single function $\Omega$ independent of the family and direction. Geometrically, the small-overlap set $\{x : \langle u, x u \rangle < r\}$ is a spherical cap on the Bloch sphere for $n = 2$ and a neighborhood of the projective hyperplane $u^\perp$ in $\CP^{n-1}$ for $n \ge 3$. Under Haar measure $\nu$ on the rays of $\C^n$, it has exact mass $1 - (1 - r)^{n-1} \le (n - 1)r$. Consequently, any family-uniform $L^p(\nu)$ density bound with $p > 2$ satisfies~\eqref{eq:cap-hyp} by H\"older's inequality. A \emph{single shared ensemble} with an $L^2(\nu)$ density $f$ also satisfies~\eqref{eq:cap-hyp}: on any small-overlap set $C$, its mass is at most $\sqrt{(n - 1)r}\,(\int_C |f|^2\,d\nu)^{1/2}$, and the second factor vanishes uniformly as $r \downarrow 0$ by absolute continuity of the integral. The same holds whenever the squares of the densities are uniformly integrable (whereas uniformly bounded $L^2$ norms alone do not suffice for a varying family).
+
+\subsection{A common Haar ensemble at the true symmetric thresholds}\label{subsec:compact-avg}
+
+On either symmetric line~\eqref{eq:werner-def}--\eqref{eq:iso-def}, the unsteerable parameters form a closed interval $[0, s]$, with $s > 0$ by the separable ball around $I/d^2$ and $s \le s_p < 1$ by Section~\ref{subsec:proj-tests}. Every point beyond $s$ is steerable, so the full-rank state at $s$ lies on the steering boundary. We obtain a Haar LHS ensemble at $s$ without needing to know $s$.
+
+Consider any unsteerable state invariant under $U \otimes \widetilde{V}(U)$ for all unitaries $U \in U(d)$, where $\widetilde{V}(U) = U$ for Werner states and $\widetilde{V}(U) = \overline{U}$ for isotropic states (cf.\ the symmetry-averaging lemma~\cite[Lemma~1]{Wiseman2007} and~\cite{Jones2007}). Fix a finite Alice family and approximate Haar measure on $U(d)$ weakly by finitely supported probability measures $\lambda_k$. For each $k$, choose one LHS ensemble $\mu_k$ for the finite union of rotated families $\{U E_i U^\dagger\}$ over $U \in \mathrm{supp}(\lambda_k)$, which rotates the target conditional states by $\widetilde{V}(U)$. Undoing this rotation on Bob and averaging the outcome submeasures with weights $\lambda_k$ preserves the original conditional states and yields total ray marginal
+\[
+  \nu_k = \int \bigl(x \mapsto \widetilde{V}(U)^\dagger x \widetilde{V}(U)\bigr)_* \mu_k \, d\lambda_k(U).
+\]
+For any continuous test function $\phi$ on rays, averaging over $\lambda_k$ converges uniformly in the starting ray $x$ to the $U(d)$-group average, because the functions $U \mapsto \phi(\widetilde{V}(U)^\dagger x \widetilde{V}(U))$ parametrized by $x \in \CP^{d-1}$ form a compact set in $C(U(d))$ (to which a finite-net argument applies). By transitivity of $U(d)$ on rays, the group average is constant and equals the Haar ray average of $\phi$. Thus $\nu_k \to \nu$ weakly even though $\mu_k$ may vary with $k$. Passing to simultaneous subsequential weak limits of the finitely many outcome submeasures preserves the moment identities and total marginal $\nu$; their Radon--Nikodym densities give the response probabilities. No joint measurability over a continuum of settings is used.
+
+\subsection{A quadratic cost for excluding small Alice effects}\label{subsec:whiten}
+
+Write $\lambda_A, \lambda_B > 0$ for the least eigenvalues of $\rho_A, \rho_B$. Let $\delta > 0$, $\alpha = m^2\delta \le 1$, and $\kappa = \alpha^2/(16\lambda_A) < 1$. Define the depolarizing noise map on Alice's effects by
+\[
+  D(E) = (1 - \kappa)E + \kappa \Tr(\rho_A E)I.
+\]
+
+\begin{lemma}\label{lem:whiten}
+After applying $D$, every Alice POVM is a convex combination of POVMs on the same outcome labels having at most $m^2$ nonzero effects, each of trace at least $\delta/(1 + \alpha)$.
+\end{lemma}
+
+\begin{proof}
+For Hermitian test operators $H_i$, the maximum of $\sum_i \Tr[H_i D(E_i)]$ over POVMs $(E_i)$ equals $\Tr Y$ at a dual optimum with slacks
+\[
+  S_i = Y - (1 - \kappa)H_i - \kappa\Tr(H_i)\rho_A \ge 0.
+\]
+Strong semidefinite duality holds because uniform effects and a large scalar $Y$ give strict feasibility. At a primal optimum, $\sum_i \Tr(S_i E_i) = 0$, so $S_i$ annihilates the range of $E_i$. Spectrally split each effect into weighted rank-one projections and eliminate linear dependencies in the $m^2$-dimensional real space of Hermitian matrices by moving weights along a dependence until one vanishes. This gives
+\[
+  I = \sum_{\ell=1}^N w_\ell v_\ell v_\ell^\dagger, \qquad S_{i(\ell)} v_\ell = 0, \qquad N \le m^2,
+\]
+with unit vectors $v_\ell$ and positive weights $w_\ell$. Set $w'_\ell = \max(w_\ell, \delta)$, $T = \sum_{\ell=1}^N w'_\ell v_\ell v_\ell^\dagger$, and $z_\ell = T^{-1/2} v_\ell$. Then $I \le T \le (1 + \alpha)I$ (since $\Tr(T - I) \le N\delta \le m^2\delta = \alpha$). Grouping the operators $w'_\ell z_\ell z_\ell^\dagger$ by their labels yields a POVM $(G_i)$ with at most $m^2$ nonzero effects, each of trace at least $\delta/(1 + \alpha)$.
+
+By the spectral theorem, setting $A = I - \frac{2 T^{1/2}}{1 + \sqrt{1 + \alpha}}$,
+\[
+  \|A\| = \left\|I - \frac{2 T^{1/2}}{1 + \sqrt{1 + \alpha}}\right\|
+  \le \frac{\sqrt{1 + \alpha} - 1}{\sqrt{1 + \alpha} + 1} \le \frac{\alpha}{4}.
+\]
+Because $S_{i(\ell)} T^{1/2} z_\ell = 0$, we have
+\[
+  \langle z_\ell, S_{i(\ell)} z_\ell\rangle
+  = \langle A z_\ell, S_{i(\ell)} A z_\ell\rangle
+  \le \|A\|^2 \|S_{i(\ell)}\| \|z_\ell\|^2
+  \le \left(\frac{\alpha}{4}\right)^2 \Tr(S_{i(\ell)})\|z_\ell\|^2.
+\]
+Summing over $\ell$ with $i(\ell) = i$ yields $\Tr(S_i G_i) \le (\alpha/4)^2 \Tr(S_i)\Tr(G_i)$. Taking traces in the dual equation gives $\Tr H_i = \Tr Y - \Tr S_i$; multiplying the dual equation by $G_i$, summing over $i$ using $\sum_i G_i = I$ and $\sum_i \Tr(\rho_A G_i) = 1$, and substituting $\Tr H_i = \Tr Y - \Tr S_i$ yields
+\[
+  (1 - \kappa)\left(\sum_i \Tr(H_i G_i) - \Tr Y\right)
+  = \sum_i \bigl[\kappa\Tr(S_i)\Tr(\rho_A G_i) - \Tr(S_i G_i)\bigr] \ge 0.
+\]
+Every support value of the noisy POVM set is therefore attained or exceeded by a restricted POVM. As a finite union over label supports, the restricted set is compact; convex separation proves the lemma. The same proof permits any smaller uniform upper bound $\alpha$ on $\|T - I\|$, with $\kappa = \alpha^2/(16\lambda_A)$ adjusted accordingly.
+\end{proof}
+
+\subsection{Signed probabilities and local repair}\label{subsec:repair}
+
+Begin with restricted Alice measurements (from Lemma~\ref{lem:whiten}) and arbitrary Bob measurements, omitting zero effects on both sides so that all $a_i, b_j > 0$. Choose an LHS ensemble $\mu$ satisfying~\eqref{eq:cap-hyp}. For $0 < \varepsilon < 1$, set
+\[
+  g_j = \Tr(B_j x), \qquad q_j = (1 + \varepsilon)g_j - \varepsilon b_j, \qquad
+  Z = \sum_j (-q_j)_+, \qquad \tilde{c}_j = \frac{(q_j)_+}{1 + Z}, \qquad e_j = \frac{\tilde{c}_j - q_j}{b_j}.
+\]
+The signed probabilities $q_j$ sum to $1$ and achieve the target extrapolation $\E[f_i q_j] = (1 + \varepsilon)P_{ij} - \varepsilon a_i b_j$. Bob can sample the valid probability vector $(\tilde{c}_j)$, and the error satisfies $\sum_j b_j e_j = 0$ pointwise. For a top eigenvector $u$ of $B_j$, we have $\|B_j\|\langle u, x u \rangle \le g_j \le \|B_j\|$ and $\lambda_B \|B_j\| \le b_j \le \|B_j\|$. Whenever $q_j < 0$, we get $g_j < \varepsilon b_j/(1 + \varepsilon) < \varepsilon \|B_j\|$ and hence $\langle u, x u \rangle < \varepsilon$, so $(-q_j)_+/b_j$ is bounded by $\varepsilon$ and supported on a small-overlap set of mass at most $\Omega(\varepsilon)$. Writing $\|\cdot\|_2$ for the $L^2(\mu)$-norm, the triangle inequality gives $\|Z\|_2 \le \varepsilon\sqrt{\Omega(\varepsilon)}$. Since $(q_j)_+/b_j \le (1 + \varepsilon)g_j/b_j \le (1 + \varepsilon)/\lambda_B < 2/\lambda_B$, combining $\tilde{c}_j - q_j = (-q_j)_+ - (q_j)_+ \frac{Z}{1 + Z}$ with Bob's eigenvalue bound $\lambda_B$ and Alice's trace lower bound $\delta/(1 + \alpha) \ge \delta/2$ (Lemma~\ref{lem:whiten}) gives
+\[
+  \|e_j\|_2 \le V_{\mathrm{B}} = \left(1 + \frac{2}{\lambda_B}\right)\varepsilon\sqrt{\Omega(\varepsilon)}, \qquad
+  \|h_i\|_2 \le U_{\mathrm{A}} = \sqrt{\frac{2}{\lambda_A \delta}}, \qquad h_i = \frac{f_i}{a_i} - 1,
+\]
+since $0 \le f_i \le 1$ implies $\|h_i\|_2^2 \le 1/a_i - 1$. Setting $\mu_j = \E e_j$ and $M_{ij} = \E[h_i e_j]$, the clipped local model produces
+\[
+  P^{\mathrm{clip}}_{ij} = (1 + \varepsilon)P_{ij} - \varepsilon a_i b_j + a_i b_j(\mu_j + M_{ij}),
+\]
+where $\sum_j b_j \mu_j = 0$ and $M$ has zero weighted row and column sums within every pair of settings.
+
+\begin{lemma}[Shared unbiased signs~\cite{Krivine1979}]\label{lem:krivine}
+For any finite families of real Hilbert-space vectors $v, w$ of norm at most $1$ and any parameter $\theta_{\mathrm{K}} \in (0, \pi/2]$ with $\sinh\theta_{\mathrm{K}} \le 1$, there exist jointly sampled unbiased $\pm 1$-valued random variables $X_v, Y_w$ such that
+\[
+  \E[X_v Y_w] = \frac{2\theta_{\mathrm{K}}}{\pi}\langle v, w \rangle.
+\]
+\end{lemma}
+
+\begin{proof}
+Following Krivine~\cite{Krivine1979}, embed $v$ as the direct sum over odd $r \ge 1$ of $\sqrt{\theta_{\mathrm{K}}^r / r!}\,v^{\otimes r}$, and multiply the $r$-th summand on the $w$ side by $(-1)^{(r-1)/2}$. Squared norms are at most $\sinh\theta_{\mathrm{K}} \le 1$; pad both sides to unit norm along mutually orthogonal directions disjoint between sides. Cross inner products equal $\sin(\theta_{\mathrm{K}}\langle v, w\rangle)$. Taking the signs of scalar projections onto a common standard Gaussian vector on the finite span gives opposite-sign probability equal to the angle divided by $\pi$ by rotational invariance, yielding $\E[X_v Y_w] = (2/\pi)\arcsin\sin(\theta_{\mathrm{K}}\langle v, w\rangle) = (2\theta_{\mathrm{K}}/\pi)\langle v, w\rangle$.
+\end{proof}
+
+Apply Lemma~\ref{lem:krivine} with $\theta_{\mathrm{K}} = \pi/4$ (giving the clean prefactor $1/2$) simultaneously to $h_i / U_{\mathrm{A}}$ and $e_j / V_{\mathrm{B}}$ in real $L^2(\mu)$ across all settings. Write $\bar{X} = \sum_i a_i X_i$ and $\bar{Y} = \sum_j b_j Y_j$ within each local setting. The local probability vectors
+\[
+  a_i\left[1 + \frac{X_i - \bar{X}}{2}\right], \qquad b_j\left[1 - \frac{Y_j - \bar{Y}}{2}\right]
+\]
+yield $P^{\mathrm{sign}}_{ij} = a_i b_j\bigl[1 - M_{ij}/(8 U_{\mathrm{A}} V_{\mathrm{B}})\bigr]$, because centering preserves the cross moments. The product law $P^{\mathrm{mean}}_{ij} = a_i b_j(1 - \mu_j / V_{\mathrm{B}})$ is valid since $|\mu_j| \le V_{\mathrm{B}}$. Writing $P^{\mathrm{prod}}_{ij} = a_i b_j$, we obtain
+\begin{equation}\label{eq:repair-mix}
+  P^{\mathrm{clip}} + 8 U_{\mathrm{A}} V_{\mathrm{B}} P^{\mathrm{sign}} + V_{\mathrm{B}} P^{\mathrm{mean}}
+  = (1 + \varepsilon)P + (8 U_{\mathrm{A}} V_{\mathrm{B}} + V_{\mathrm{B}} - \varepsilon)P^{\mathrm{prod}}.
+\end{equation}
+All three mixture weights on the left-hand side are independent of the settings, and only valid local probability laws appear there; dividing by the total weight $1 + 8 U_{\mathrm{A}} V_{\mathrm{B}} + V_{\mathrm{B}}$ realizes a valid local model whose weight on $P$ equals $(1 + \varepsilon)/(1 + 8 U_{\mathrm{A}} V_{\mathrm{B}} + V_{\mathrm{B}})$.
+
+\subsection{Strict gain and proof of \texorpdfstring{Theorem~\ref{thm:interior}}{Theorem 1.1}}\label{subsec:thm1-proof}
+
+By Carath\'eodory's theorem, each noisy POVM in Lemma~\ref{lem:whiten} is a finite convex combination of restricted POVMs; apply~\eqref{eq:repair-mix} to the finite union of all component measurements. Local randomization implements $D$ on Alice, fixing both marginals and scaling the displacement from $\sigma = \rho_A \otimes \rho_B$ by $1 - \kappa$. The net extrapolation factor along the line $\rho(t)$ is therefore
+\[
+  L = \frac{(1 - \kappa)(1 + \varepsilon)}{1 + 8 U_{\mathrm{A}} V_{\mathrm{B}} + V_{\mathrm{B}}}.
+\]
+Choosing $\delta = \sqrt{\Omega(\varepsilon)\sqrt{\varepsilon}}$ gives $\delta^2 = o(\varepsilon)$ and $\Omega(\varepsilon)/\delta = \sqrt{\Omega(\varepsilon)/\sqrt{\varepsilon}} \to 0$ as $\varepsilon \downarrow 0$. Hence $\kappa = o(\varepsilon)$, $V_{\mathrm{B}} = o(\varepsilon)$, and $U_{\mathrm{A}} V_{\mathrm{B}} = o(\varepsilon)$, so $L = 1 + \varepsilon - o(\varepsilon) > 1$ for all sufficiently small $\varepsilon > 0$, independently of the finite experiment. Section~\ref{subsec:cap-hyp} then yields topological interiority $\rho \in \interior(\LPOVM)$ and strict separation.
+
+For either symmetric family, this argument is already quantitative in every $d \ge 2$: setting $\tau_0 = 1/(100 d^3)$, $\varepsilon = \tau_0^6$, and $\delta = \tau_0^4$ with $\lambda_A = \lambda_B = 1/d$ and $\Omega(r) = (d - 1)r$ yields $\kappa \le d^5 \tau_0^8$, $U_{\mathrm{A}} = \sqrt{2d}/\tau_0^2$, and $V_{\mathrm{B}} \le 3 d^{3/2} \tau_0^9$. Thus $8 U_{\mathrm{A}} V_{\mathrm{B}} + V_{\mathrm{B}} \le 37 d^2 \tau_0^7 \le 0.185\varepsilon$ and $\kappa \le 0.00005\varepsilon$, giving $L > 1 + \varepsilon/2$ and Bell locality throughout
+\[
+  s < \eta \le s\left(1 + \frac{1}{2(100 d^3)^6}\right).
+\]
+Smaller gains follow by convexity, and the endpoint is physical since $s \le s_p$ and $H_d - 1 \le (d - 1)/2$ for $d \ge 2$ (so $s_p^{\mathrm{iso}} \le 1/2$, while $s_p^{\mathrm{W}} = 1 - 1/d$ has room $1/d \gg s_p^{\mathrm{W}}/(2(100 d^3)^6)$). Section~\ref{sec:highd} sharpens this relative gain substantially for $d \ge 3$.
+
+\subsection{Arbitrary settings and standard Borel outcomes}\label{subsec:borel}
+
+For finite-outcome measurements on arbitrary index sets of settings, form the compact Hausdorff product of all local outcome spaces, one coordinate per setting of either party, by Tychonoff's theorem. By weak-$*$ compactness of the space of Radon probability measures on this product, the set of measures satisfying any prescribed pair marginal is closed. Every finite subcollection of pair constraints is feasible by sampling deterministic tables from a finite model and assigning unused coordinates arbitrarily; the finite intersection property therefore yields one global Bell-local model. For LHS models, take the product of Alice's deterministic tables with the compact space of Bob's pure states and prescribe the matrix-valued moments of cylinder indicators times the hidden state.
+
+For standard Borel outcome spaces, realize each space as a Borel subset of $[0, 1]$ and encode it via membership in successively refined dyadic intervals (including the right endpoint in the last interval). By the Lusin--Suslin theorem~\cite{Kechris1995}, this is an injective Borel map into binary sequences with Borel image and measurable inverse on the image. The target quantum pair law exists on the product of the outcome spaces: each finite-dimensional POVM admits a matrix density with respect to its scalar trace measure, and pairing the two densities with $\rho$ yields a joint probability density relative to the product of trace measures. Any finite set of constraints on finite binary prefixes invokes only the finest requested dyadic partition at each setting. Applying the finite-outcome theorem to those partitions and passing to compactness on products of binary sequences yields a global measure whose marginal at each setting matches the pushforward of its quantum law by uniqueness on cylinders. Mapping invalid binary codes to any fixed valid outcome alters only a null set at each individual setting and therefore preserves every pair law. The LHS extension proceeds identically with matrix-valued moments.
+
+This extension holds whenever finite coarse-grainings remain within the specified measurement classes---in particular for PVMs, arbitrary POVMs, and qubit POVMs supported in a fixed Bloch plane per setting. The resulting model requires neither joint measurability in the setting index nor a common exceptional null set across uncountably many decoders. Together with Sections~\ref{subsec:gaussian}--\ref{subsec:thm1-proof}, this completes the proof of Theorem~\ref{thm:interior}.
+
+\section{A Conditional Haar Moment Bound in Every Dimension}\label{sec:highd}
+
+We prove Theorem~\ref{thm:highd}. On both symmetric lines~\eqref{eq:werner-def}--\eqref{eq:iso-def}, the hidden state is a Haar ray and both marginals are maximally mixed ($I/d$). The pointwise bound $g_j / b_j \le d$ in Section~\ref{subsec:repair} loses a factor growing with $d$. Conditioning instead on the small overlap that drives a signed probability negative bounds the mean square of Bob's normalization error uniformly in $d$.
+
+\subsection{Clipping after rank-one refinement}\label{subsec:cond-haar}
+
+Refine Bob's POVM spectrally and write $B_j = d b_j u_j u_j^\dagger$ for each nonzero refined effect, with unit vectors $u_j \in \C^d$. For a Haar-random unit vector $X \in \C^d$, set $Y_j = d|\langle u_j, X \rangle|^2$, so $\sum_j b_j = \sum_j b_j Y_j = 1$. For $0 < \varepsilon \le 1/100$, set
+\[
+  Q_j = (1 + \varepsilon)Y_j - \varepsilon, \qquad n_j = (-Q_j)_+, \qquad
+  Z = \sum_j b_j n_j, \qquad e_j = n_j - (Q_j)_+\frac{Z}{1 + Z}.
+\]
+These coincide with the normalized signed probabilities and clipping errors of Section~\ref{subsec:repair}, with $q_j = b_j Q_j$. Put $w = 1 - 1/d$. On $[0, d]$, the density of $Y_j$ is $w(1 - y/d)^{d-2} \le w$, so integrating gives
+\[
+  \E[n_j^2] \le \frac{w\varepsilon^3}{3(1 + \varepsilon)}.
+\]
+
+Condition on $Y_k = y$ in the region $y \le \varepsilon/(1 + \varepsilon)$ and put $q_{jk} = |\langle u_j, u_k\rangle|^2$. The component of $X$ along $u_k$ has independent uniform phase, and the orthogonal component is Haar-distributed in dimension $d - 1$, where the squared overlap with a fixed unit vector has first two moments $1/(d - 1)$ and $2/[d(d - 1)]$. Averaging the fourth power over the uniform phase yields
+\[
+  \E[Y_j^2 \mid Y_k = y]
+  = q_{jk}^2 y^2 + 4 q_{jk}(1 - q_{jk})\frac{y(d - y)}{d - 1}
+    + (1 - q_{jk})^2\frac{2(d - y)^2}{d(d - 1)} \le \frac{2}{w},
+\]
+since for $0 \le y \le 1$ the coefficients of $q_{jk}^2$, $2 q_{jk}(1 - q_{jk})$, and $(1 - q_{jk})^2$ satisfy $y^2 \le 1 < 2/w$, $2y(d - y)/(d - 1) \le 2d/(d - 1) = 2/w$, and $2(d - y)^2/[d(d - 1)] \le 2d/(d - 1) = 2/w$, respectively.
+
+Let $M$ be the total $b$-mass of indices $k$ with $n_k > 0$. From $1 = \sum_k b_k Y_k \le M\varepsilon/(1 + \varepsilon) + (1 - M)d$, we obtain $M \le w(1 + \varepsilon)$, and Cauchy--Schwarz gives $Z^2 \le w(1 + \varepsilon)\sum_k b_k n_k^2$. Applying the conditional bound yields $\E[Y_j^2 Z^2] \le 2 w\varepsilon^3 / 3$. Since the two terms in $e_j$ have disjoint supports, we deduce
+\begin{equation}\label{eq:cond-haar-V}
+  \E[e_j^2] \le \frac{w\varepsilon^3}{3}\left[\frac{1}{1 + \varepsilon} + 2(1 + \varepsilon)^2\right] \le V_{\mathrm{B}}^2,
+  \qquad V_{\mathrm{B}} = \sqrt{w}\,(1 + \varepsilon)\varepsilon^{3/2}.
+\end{equation}
+No independence among the overlaps $Y_j$ is assumed.
+
+\subsection{Alice projective and Bob arbitrary}\label{subsec:pvm-povm}
+
+Start at the projective steering threshold $s_p$ of Section~\ref{subsec:proj-tests}. Refining Alice's PVM to an orthonormal basis gives $a_i = 1/d$ for each of the $d$ outcomes, so $U_{\mathrm{A}} = \sqrt{d - 1}$ suffices and Lemma~\ref{lem:whiten} is unnecessary. Each centered Alice sign $X_i - \bar{X}$ is the average of $d$ differences of $\pm 1$ signs, one of which is zero, hence has magnitude at most $2w$. Using denominator $2w$ in Alice's sign law, denominator $2$ in Bob's sign law, and Krivine parameter $\theta_{\mathrm{K}} = \pi/4$ (retaining the clean $1/2$ prefactor in Lemma~\ref{lem:krivine}; Section~\ref{subsec:qutrit-cancel} uses the sharper value $\theta_{\mathrm{K}} = 7\pi/25$), equation~\eqref{eq:repair-mix} yields
+\[
+  L = \frac{1 + \varepsilon}{1 + (8 w\sqrt{d - 1} + 1)V_{\mathrm{B}}}.
+\]
+For every $d \ge 3$, choose $\varepsilon = 1/(196 d)$. The excess above $1$ in the denominator is at most $9\sqrt{d}(1 + \varepsilon)\varepsilon^{3/2} = (9/14)(1 + \varepsilon)\varepsilon$, and $(1 + \frac{9}{14}(1 + \varepsilon)\varepsilon)(1 + \varepsilon/3) \le 1 + \varepsilon$ for $\varepsilon \le 1/100$. Thus Bell locality holds at
+\[
+  \eta = s_p\left(1 + \frac{1}{588 d}\right).
+\]
+For Werner states, this covers a fraction $(1 - 1/d)/588 \ge 1/882$ of the remaining physical interval $[1 - 1/d, 1]$ uniformly in $d \ge 3$.
+
+For $d = 3$ specifically, optimizing with $\varepsilon = 0.0081$ and using $\sqrt{2} < 1.41422$ and $\sqrt{2/3} < 0.81650$ gives $(8 w\sqrt{2} + 1)\sqrt{w}(1 + \varepsilon) < 7.04$, yielding Werner visibility at least
+\[
+  \frac{(2/3)\cdot 1.0081}{1 + 7.04\cdot 0.000729} > 0.66863,
+\]
+where clearing denominators checks $20162000000000 > 20161845484224$. By symmetry of $W_d(\eta)$ and $I_d(\eta)$, the parties may exchange roles; in each construction one fixed party performs arbitrary PVMs and the other performs arbitrary POVMs.
+
+\subsection{Arbitrary POVMs on both sides}\label{subsec:povm-povm}
+
+Now start at the true all-POVM steering threshold $s$, using the Haar ensemble of Section~\ref{subsec:compact-avg} and the whitening map of Lemma~\ref{lem:whiten}. For every $d \ge 3$, set
+\[
+  \delta = \frac{1}{64 d^6}, \qquad \alpha = d^2\delta, \qquad
+  \varepsilon = \frac{\delta}{256 d}, \qquad U_{\mathrm{A}} = \sqrt{\frac{d(1 + \alpha)}{\delta}}.
+\]
+The trace lower bound of Lemma~\ref{lem:whiten} ensures $\|h_i\|_2 \le U_{\mathrm{A}}$, and $\kappa = d\alpha^2 / 16 = \varepsilon/4$. Since $\alpha < 0.001$ and $\sqrt{\varepsilon} < 0.001$,~\eqref{eq:cond-haar-V} gives
+\[
+  (8 U_{\mathrm{A}} + 1)V_{\mathrm{B}} \le \bigl(\tfrac{1}{2}\sqrt{1 + \alpha} + \sqrt{\varepsilon}\bigr)(1 + \varepsilon)\varepsilon < 0.51\varepsilon,
+\]
+so $L \ge (1 - \varepsilon/4)(1 + \varepsilon)/(1 + 0.51\varepsilon) \ge 1 + \varepsilon/5$. This proves Bell locality at $\eta = s\big(1 + \frac{1}{81920 d^7}\big)$ for every $d \ge 3$.
+
+For $d = 3$ specifically, choose $\delta = 0.0003$ and $\varepsilon = 0.000004$. In Lemma~\ref{lem:whiten}, at most $9$ rank-one weights sum to $3$, each at most $1$; at least $3$ of them are at least $\delta$ (since $2 + 7\delta < 3$), so $\|T - I\| \le 6\delta$. By the final sentence of Lemma~\ref{lem:whiten}, $\alpha = 6\delta$ therefore suffices, giving $\kappa = 3(6\delta)^2 / 16 = 0.0000006075$. For each restricted Alice setting (at most $9$ nonzero outcomes), $\sum_i a_i u_i^2 \le \sum_i a_i(1/a_i - 1) \le 9 - 1 = 8$, so the norms $u_i = \|h_i\|_2$ satisfy
+\[
+  u_i \le \sqrt{\frac{3(1 + \alpha)}{\delta} - 1} < 101, \qquad
+  \sum_i a_i u_i \le \sqrt{\sum_i a_i u_i^2} \le \sqrt{8} < 3.
+\]
+Apply Lemma~\ref{lem:krivine} ($\theta_{\mathrm{K}} = \pi/4$) to $h_i / u_i$ (zero if $u_i = 0$) and $e_j / V_{\mathrm{B}}$, scaling Alice's signs by $u_i$ before subtracting the weighted mean $\sum_i a_i u_i X_i$. The centered Alice magnitudes are strictly below $101 + 3 = 104$, and the cross moment before centering is $M_{ij}/(2 V_{\mathrm{B}})$. Using denominator $104$ on Alice and $2$ on Bob, the correlation and mean repairs together cost at most $(4\cdot 104 + 1)V_{\mathrm{B}} = 417 V_{\mathrm{B}}$. Since $V_{\mathrm{B}} < 0.817\cdot 8\cdot 10^{-9}$, the exact comparison
+\begin{align*}
+  (1 - 0.0000006075)\cdot 1.000004
+  &= 1 + 3.39249757 \times 10^{-6} \\
+  &> 1 + 3.38551379883792 \times 10^{-6} \\
+  &= (1 + 417\cdot 0.817\cdot 8\cdot 10^{-9})(1 + 6.6\times 10^{-7})
+\end{align*}
+proves all-POVM Bell locality of $W_3(\eta)$ at $\eta > \frac{2}{3} + 4.4\times 10^{-7}$. Merging refined outcomes locally completes the proof of Theorem~\ref{thm:highd} (with the projective-only improvement proved in Section~\ref{subsec:pvm-general}).
+
+\section{An Analytic Projective Model for Two Qutrits}\label{sec:qutrit}
+
+We prove Theorem~\ref{thm:qutrit}: for all projective measurements on both sides, $W_3(\eta)$ admits a single-copy Bell-local model for every
+\[
+  0 \le \eta \le \frac{34204870000}{49642589019} > 0.68902.
+\]
+The proof exploits two structural properties of a basis measurement: the simplex-projection errors have mean zero by permutation symmetry, and their projection onto traceless quadratic forms reproduces the exact Werner correlation structure, leaving only a small orthogonal remainder to repair.
+
+\subsection{The shared random state and Euclidean simplex projection}\label{subsec:qutrit-proj}
+
+Refine each projective measurement to a rank-one basis, merging outcomes locally at the end. Write $(E_i)$ and $(B_j)$ for the two bases of rank-one projectors on $\C^3$, set $w_{ij} = \Tr(E_i B_j)$, and let $P_\eta$ denote the target probabilities. By the swap identity,
+\begin{equation}\label{eq:qutrit-target}
+  9 P_\eta(i, j) = 1 - \frac{\eta}{2}(3 w_{ij} - 1).
+\end{equation}
+Share a Haar-random pure state $x$ on $\C^3$ (identified with its rank-one projector). For any orthonormal basis $D = (D_1, D_2, D_3)$, put
+\[
+  y_i^D = \Tr(D_i x), \qquad z_i^D = 3 y_i^D - 1.
+\]
+The vector $y^D$ is uniform on the probability simplex $\Delta_2$, with density $2$ in any two coordinates; in particular, $\E[z_i^D] = 0$ and $\E[(z_i^D)^2] = 1/2$.
+
+Alice selects the smallest coordinate of $y^E$ (breaking null ties arbitrarily), with indicator $f_i$ and centered response $h_i = 3 f_i - 1$. Bob forms the affine extrapolation
+\[
+  \varepsilon = \frac{5}{48}, \qquad a_{\mathrm{sim}} = \frac{\varepsilon}{3} = \frac{5}{144}, \qquad q_j = (1 + \varepsilon)y_j^B - a_{\mathrm{sim}}.
+\]
+Although $\sum_j q_j = 1$, some entries may be negative. Bob samples from the Euclidean projection $C$ of $q$ onto $\Delta_2$: explicitly, $C_j = (q_j - \tau)_+$, where $\tau \ge 0$ is uniquely determined by $\sum_j C_j = 1$ (from the KKT optimality conditions for squared Euclidean distance). Set $\delta = C - q$ and $e_j = 3\delta_j$. Both $h$ and $e$ sum to zero pointwise and have entrywise mean zero.
+
+Let $\mathcal{L} \subset L^2(\CP^2, \nu)$ be the real subspace of functions $x \mapsto \Tr(T x)$ with $T$ traceless Hermitian. Orthogonal projection onto $\mathcal{L}$ commutes with unitary basis changes. Each $h_i$ is invariant under the diagonal phases of Alice's basis and the transposition of the other two basis vectors; the invariant traceless Hermitian matrices are precisely the scalar multiples of $E_i - I/3$, so the $\mathcal{L}$-projection of $h_i$ is a multiple of $z_i^E$. By equivariance of the Euclidean projection, the same holds for $e_j$ and $z_j^B$.
+
+Integrating $(1 - 3t)_+^2$ over $t \ge 0$ gives $\E[\min_k y_k^E] = 1/9$, so $\E[h_i z_i^E] = 3(1/9) - 1 = -2/3$. Setting $V_{\mathrm{B}}^2 = \E[e_j^2]$ and $r = -2\E[e_j z_j^B]$ (independent of label and basis), we obtain orthogonal decompositions
+\[
+  h_i = -\frac{4}{3} z_i^E + h'_i, \qquad e_j = -r z_j^B + e'_j, \qquad h'_i, e'_j \in \mathcal{L}^\perp.
+\]
+The remainders sum to zero within each basis and satisfy
+\begin{equation}\label{eq:qutrit-norms}
+  (U'_{\mathrm{A}})^2 = \|h'_i\|_2^2 = 2 - \frac{8}{9} = \frac{10}{9}, \qquad
+  (V'_{\mathrm{B}})^2 = \|e'_j\|_2^2 = V_{\mathrm{B}}^2 - \frac{r^2}{2}.
+\end{equation}
+From $\E[x \otimes x] = (I + F)/12$, we have $\E[z_i^E z_j^B] = (3 w_{ij} - 1)/4$. Substituting $3 C_j - 1 = (1 + \varepsilon - r)z_j^B + e'_j$ into $P_{\mathrm{clip}}(i, j) = \E[f_i C_j]$ gives
+\begin{equation}\label{eq:qutrit-clip}
+  9 P_{\mathrm{clip}}(i, j) = 1 - \frac{1 + \varepsilon - r}{3}(3 w_{ij} - 1) + \E[h'_i e'_j].
+\end{equation}
+
+\subsection{Exact moments of the simplex projection}\label{subsec:qutrit-moments}
+
+The extrapolated vector $q$ has uniform density $2/(1 + \varepsilon)^2$ on the triangle $\sum_j q_j = 1$, $q_j \ge -a_{\mathrm{sim}}$ in any two free coordinates (Figure~\ref{fig:simplex}). Put $D_0 = \|\delta\|^2$. On the positive coordinates of $C$, $\delta_j = -\tau$, so $C \cdot \delta = -\tau$ and $q \cdot \delta = -\tau - D_0$. Summing over the three equal expectations and using $\sum_j \delta_j = 0$ gives
+\begin{equation}\label{eq:qutrit-Vr}
+  V_{\mathrm{B}}^2 = 3\,\E[D_0], \qquad r = \frac{6}{1 + \varepsilon}\,\E[\tau + D_0].
+\end{equation}
+The interior of $\Delta_2$ contributes zero; outside $\Delta_2$, three edge regions and three vertex regions partition the remaining triangle up to null boundaries:
+
+\begin{itemize}
+  \item \textbf{Edge region.} One coordinate is discarded and equals $-u$ with $0 \le u \le a_{\mathrm{sim}}$, while the remaining two sum to $1 + u$ and are each at least $u/2$; the free coordinate ranges over an interval of length $1$. Here $\tau = u/2$ and $D_0 = 3 u^2 / 2$, so before multiplying by the density the integrals of $\tau$ and $D_0$ over one edge region are $a_{\mathrm{sim}}^2 / 4$ and $a_{\mathrm{sim}}^3 / 2$.
+  \item \textbf{Vertex region.} Fix the surviving coordinate ($q_3$) and order the two discarded coordinates as $q_1 = -u \le q_2 = y$. The survivor equals $1 + u - y$ before projection, so $\tau = u - y$, and the constraint $y \le \tau$ gives $0 \le u \le a_{\mathrm{sim}}$ and $-u \le y \le u/2$, with $D_0 = 2(u^2 + y^2 - u y)$. Integrating over $y$ yields $15 u^2 / 8$ for $\tau$ and $9 u^3 / 2$ for $D_0$; integrating over $u$ and doubling for the reversed ordering gives $5 a_{\mathrm{sim}}^3 / 4$ and $9 a_{\mathrm{sim}}^4 / 4$ per vertex.
+\end{itemize}
+Combining multiplicities ($3$ edges, $3$ vertices) with the density $2/(1 + \varepsilon)^2$ in~\eqref{eq:qutrit-Vr} yields
+\begin{equation}\label{eq:qutrit-exact}
+  V_{\mathrm{B}}^2 = \frac{\varepsilon^3(1/3 + \varepsilon/2)}{(1 + \varepsilon)^2} = \frac{4625}{12943872}, \qquad
+  r = \frac{\varepsilon^2(1 + 7\varepsilon/3 + \varepsilon^2)}{(1 + \varepsilon)^3} = \frac{24075}{2382032}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.18, font=\scriptsize]
+  \def\avis{0.28}
+  \def\s{0.84}
+  \coordinate (V1) at (0, 2);
+  \coordinate (V2) at (-1.73205, -1);
+  \coordinate (V3) at (1.73205, -1);
+  \coordinate (O1) at (0, {2*(1+3*\avis)});
+  \coordinate (O2) at ({-1.73205*(1+3*\avis)}, {-(1+3*\avis)});
+  \coordinate (O3) at ({1.73205*(1+3*\avis)}, {-(1+3*\avis)});
+
+  \coordinate (E12a) at ({-0.866025*\s}, {2 + 0.5*\s});
+  \coordinate (E12b) at ({-1.73205 - 0.866025*\s}, {-1 + 0.5*\s});
+  \coordinate (E13a) at ({0.866025*\s}, {2 + 0.5*\s});
+  \coordinate (E13b) at ({1.73205 + 0.866025*\s}, {-1 + 0.5*\s});
+  \coordinate (E23a) at (-1.73205, {-1 - \s});
+  \coordinate (E23b) at (1.73205, {-1 - \s});
+
+  \fill[orange!18] (V1) -- (E13a) -- (O1) -- (E12a) -- cycle;
+  \fill[orange!18] (V2) -- (E12b) -- (O2) -- (E23a) -- cycle;
+  \fill[orange!18] (V3) -- (E23b) -- (O3) -- (E13b) -- cycle;
+
+  \fill[blue!11] (V1) -- (V2) -- (E12b) -- (E12a) -- cycle;
+  \fill[blue!11] (V1) -- (V3) -- (E13b) -- (E13a) -- cycle;
+  \fill[blue!11] (V2) -- (V3) -- (E23b) -- (E23a) -- cycle;
+
+  \fill[green!14] (V1) -- (V2) -- (V3) -- cycle;
+
+  \draw[black!75, thick] (O1) -- (O2) -- (O3) -- cycle;
+  \draw[green!45!black, line width=1.1pt] (V1) -- (V2) -- (V3) -- cycle;
+  \draw[blue!55!black, dashed] (V1) -- (E12a) (V1) -- (E13a) (V2) -- (E12b) (V2) -- (E23a) (V3) -- (E23b) (V3) -- (E13b);
+
+  \node[align=center, text=green!35!black, font=\scriptsize\bfseries] at (0, -0.32) {Unit simplex $\Delta_2$\\($q_j \ge 0,\; \|\delta\| = 0$)};
+  \node[align=center, text=blue!55!black, font=\fontsize{6.3}{7.3}\selectfont] at (0, -1.42) {Edge ($q_1 = -u$):\\$\tau = \frac{u}{2},\; D_0 = \frac{3}{2}u^2$};
+  \node[anchor=east, align=right, text=orange!65!black] at (-1.25, 2.95) {Vertex region\\$\tau = u - y,\; D_0 = 2(u^2+y^2-uy)$};
+  \draw[->, orange!65!black, thin] (-1.20, 2.85) -- (-0.18, 2.75);
+  \node[anchor=west, align=left, text=black!80] at (1.35, 2.35) {Extrapolated triangle\\$\sum_j q_j = 1,\; q_j \ge -a_{\mathrm{sim}}$};
+  \node[anchor=east, text=blue!55!black, rotate=60] at (-1.45, 0.90) {Edge strip};
+  \node[anchor=west, text=blue!55!black, rotate=-60] at (1.45, 0.90) {Edge strip};
+\end{tikzpicture}
+\caption{Euclidean projection of Bob's extrapolated vector $q = (1+\varepsilon)y^B - a_{\mathrm{sim}}$ onto the two-qutrit probability simplex $\Delta_2$ (\S\ref{subsec:qutrit-moments}; $a_{\mathrm{sim}}$ enlarged for clarity). The exterior partitions into three rectangular edge strips and three corner vertex regions, yielding the closed-form rational moments~\eqref{eq:qutrit-exact}.}
+\label{fig:simplex}
+\end{figure}
+
+\subsection{Local cancellation and dilution}\label{subsec:qutrit-cancel}
+
+Apply Lemma~\ref{lem:krivine} with the sharper Krivine parameter $\theta_{\mathrm{K}} = 7\pi/25$ (which gives correlation prefactor $2\theta_{\mathrm{K}}/\pi = 14/25$, improving on the $1/2$ factor used at $\theta_{\mathrm{K}} = \pi/4$ in Sections~\ref{subsec:repair}--\ref{subsec:povm-povm}). To verify $\sinh\theta_{\mathrm{K}} < 1$ purely rationally, use $\theta_{\mathrm{K}} < 22/25$ and bound $\sinh(22/25)$ by its odd Taylor terms through degree $7$ plus $(100/99)$ times the degree-$9$ term; because successive terms after degree $9$ have ratio strictly less than $1/100$, this rational upper bound is strictly below $1$.
+
+Apply the construction simultaneously to $h'_i / U'_{\mathrm{A}}$ and $e'_j / V'_{\mathrm{B}}$ across all settings, with signs $X_i, Y_j$ and local basis averages $\bar{X}, \bar{Y}$. Each centered sign has magnitude at most $4/3$, so the response laws
+\[
+  \frac{1 + \frac{3}{4}(X_i - \bar{X})}{3}, \qquad \frac{1 - \frac{3}{4}(Y_j - \bar{Y})}{3}
+\]
+are nonnegative and normalized. Centering preserves cross moments because the remainders sum to zero and the normalizing norms are constant within each basis, yielding
+\[
+  9 P_{\mathrm{sign}}(i, j) = 1 - \frac{63}{200\, U'_{\mathrm{A}} V'_{\mathrm{B}}}\,\E[h'_i e'_j].
+\]
+Set $T = (200/63) U'_{\mathrm{A}} V'_{\mathrm{B}}$. In $(P_{\mathrm{clip}} + T P_{\mathrm{sign}})/(1 + T)$, the residual term in~\eqref{eq:qutrit-clip} cancels identically. Comparing with~\eqref{eq:qutrit-target} yields visibility $\eta_{\mathrm{loc}} = (2/3)(1 + \varepsilon - r)/(1 + T)$. By~\eqref{eq:qutrit-norms} and~\eqref{eq:qutrit-exact}, direct squaring gives $U'_{\mathrm{A}} V'_{\mathrm{B}} < 18447 / 10^6$, whence
+\begin{equation}\label{eq:qutrit-final}
+  \eta_{\mathrm{loc}} > \frac{\frac{2}{3}\bigl(1 + \frac{5}{48} - \frac{24075}{2382032}\bigr)}{1 + \frac{200}{63}\cdot\frac{18447}{10^6}}
+  = \frac{34204870000}{49642589019} > 0.68902.
+\end{equation}
+All branch weights are independent of the settings, and mixing with the uniform product law covers every smaller nonnegative visibility. Appendix~\ref{app:verify} supplies an independent exact-rational polygon check of~\eqref{eq:qutrit-exact}. This proves Theorem~\ref{thm:qutrit}.
+
+\subsection{A projective-only corollary in general dimension}\label{subsec:pvm-general}
+
+\begin{corollary}\label{cor:pvm-general}
+For every dimension $d \ge 3$ and projective measurements on both sides, both $W_d(\eta)$ and $I_d(\eta)$ admit single-copy Bell-local models at $\eta = s_p\big(1 + \frac{1}{363 d}\big)$ above their projective steering thresholds $s_p$.
+\end{corollary}
+
+\begin{proof}
+Refine both projective measurements to orthonormal bases and apply the normalized positive-part clipping of Section~\ref{subsec:cond-haar} with $\varepsilon = 1/(121 d)$ and $w = 1 - 1/d$. Permutation symmetry forces zero mean error ($\mu_j = 0$). The two $L^2$ bounds are $U_{\mathrm{A}} = \sqrt{d - 1}$ and $V_{\mathrm{B}} = \sqrt{w}\,(1 + \varepsilon)\varepsilon^{3/2}$. Because all $d$ refined outcomes have equal weight $1/d$, both parties center unbiased signs with denominator $2w$. Using Lemma~\ref{lem:krivine} at $\theta_{\mathrm{K}} = 7\pi/25$ (correlation prefactor $14/25$) bounds the repair weight by
+\[
+  (2w)^2 \frac{25}{14}\sqrt{d - 1}\,\sqrt{w}\,(1 + \varepsilon)\varepsilon^{3/2}
+  = \frac{50}{77} w^3 (1 + \varepsilon)\varepsilon < 0.66\varepsilon.
+\]
+Since $(1 + 0.66\varepsilon)(1 + \varepsilon/3) < 1 + \varepsilon$, the bound $\eta = s_p(1 + \frac{1}{363 d})$ follows.
+\end{proof}
+
+Figure~\ref{fig:dim-scaling} summarizes these quantitative margins above Werner's $1989$ threshold across local dimensions $d \ge 2$ alongside the two-qubit threshold bounds.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,
+  height=6.60cm,
+  ymode=log,
+  xlabel={Local Hilbert-space dimension $d$},
+  ylabel={Fraction of $[1 - 1/d, 1]$ above $1 - 1/d$},
+  xmin=1.6, xmax=12.4,
+  ymin=0.00042, ymax=1.7,
+  xtick={2,3,4,5,6,7,8,9,10,11,12},
+  ytick={0.001, 0.01, 0.1, 1},
+  yticklabels={$10^{-3}$, $10^{-2}$, $10^{-1}$, $1$},
+  grid=major,
+  grid style={black!10, thin},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={
+    at={(0.985,0.84)}, anchor=north east,
+    legend columns=1,
+    font=\fontsize{6.0}{6.9}\selectfont,
+    fill=white, fill opacity=0.96, draw=black!35,
+    cells={anchor=west},
+    inner sep=2.2pt, row sep=0.1pt
+  },
+  clip=true
+]
+\addplot[draw=none, fill=green!16, forget plot] coordinates {
+  (3, 0.00113379) (4, 0.00127551) (5, 0.00136054) (6, 0.00141723)
+  (7, 0.00145773) (8, 0.00148810) (9, 0.00151172) (10, 0.00153061)
+  (11, 0.00154607) (12, 0.00155896) (12, 0.00042) (3, 0.00042)
+} \closedcycle;
+
+\addplot[black!70, dashed, thick, domain=1.6:12.4, forget plot] {1.0};
+\node[anchor=north east, font=\scriptsize, text=black!80] at (axis cs:12.25, 0.92) {Extremal antisymmetric state $W_d(1)$ (fraction $1$)};
+\addplot[green!45!black!65, dotted, thick, domain=2.8:12.4, forget plot] {1/882};
+\node[anchor=west, font=\scriptsize, text=green!35!black] at (axis cs:3.05, 0.00068) {Uniform floor $\ge 1/882 \approx 1.13\times 10^{-3}$ (all $d \ge 3$)};
+
+\addplot[teal!85!black, thick, mark=diamond*, mark size=2.1pt] coordinates {
+  (3, 0.00183655) (4, 0.00206612) (5, 0.00220386) (6, 0.00229568)
+  (7, 0.00236127) (8, 0.00241047) (9, 0.00244873) (10, 0.00247934)
+  (11, 0.00250438) (12, 0.00252525)
+};
+\addlegendentry{This paper ($\mathrm{PVM}\times\mathrm{PVM}$, $d \ge 3$): $(1-1/d)/363$}
+
+\addplot[green!45!black, line width=1.6pt, mark=square*, mark size=1.8pt] coordinates {
+  (3, 0.00113379) (4, 0.00127551) (5, 0.00136054) (6, 0.00141723)
+  (7, 0.00145773) (8, 0.00148810) (9, 0.00151172) (10, 0.00153061)
+  (11, 0.00154607) (12, 0.00155896)
+};
+\addlegendentry{This paper ($\mathrm{PVM}\times\mathrm{POVM}$, $d \ge 3$): $(1-1/d)/588$}
+
+\addplot[only marks, mark=triangle*, mark size=2.4pt, orange!80!black] coordinates {(3, 0.00589)};
+\addlegendentry{This paper ($d=3$, $\mathrm{PVM}\times\mathrm{POVM}$): $\eta > 0.66863$ ($0.59\%$)}
+
+\addplot[only marks, mark=star, mark size=4.2pt, green!38!black, line width=1.1pt] coordinates {(3, 0.06706)};
+\addlegendentry{This paper ($d=3$, $\mathrm{PVM}\times\mathrm{PVM}$): $\eta > 0.68902$ ($6.71\%$)}
+
+\addplot[only marks, mark=*, mark size=2.8pt, green!38!black] coordinates {(2, 0.12191)};
+\addlegendentry{This paper ($d=2$, all-POVM): $v > 0.56095$ ($12.19\%$)}
+
+\addplot[only marks, mark=o, mark size=2.4pt, black!70, thick] coordinates {(1.90, 0.3785)};
+\addlegendentry{Prior $d=2$ PVM local~\cite{Eriksson2026} ($37.85\%$, lower bound)}
+
+\addplot[only marks, mark=x, mark size=3.1pt, red!75!black, thick] coordinates {(2.10, 0.3922)};
+\addlegendentry{Prior $d=2$ Bell violation~\cite{Designolle2023} ($39.22\%$, upper bound)}
+
+\node[anchor=west, font=\scriptsize, text=green!38!black] at (axis cs:3.25, 0.067) {$6.71\%$};
+\node[anchor=west, font=\scriptsize, text=green!38!black] at (axis cs:2.22, 0.122) {$12.19\%$};
+\node[anchor=west, font=\scriptsize, text=orange!75!black] at (axis cs:3.24, 0.0059) {$0.59\%$};
+\node[anchor=west, font=\fontsize{6.0}{6.8}\selectfont, text=black!70] at (axis cs:2.28, 0.385) {$37.85\%$ / $39.22\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Quantitative margins above Werner's $1989$ threshold $1 - 1/d$ for Werner states $W_d(\eta)$ across dimensions $d \ge 2$, plotted as the normalized position $d\bigl(\eta - (1 - 1/d)\bigr)$ in $[1 - 1/d, 1]$ (Werner's $1989$ baseline lies at $0$, below the logarithmic axis; the two prior $d = 2$ reference markers are nudged slightly horizontally). Theorem~\ref{thm:highd} and Corollary~\ref{cor:pvm-general} maintain uniform positive Bell-locality fractions across all $d \ge 3$ (the all-POVM $\times$ all-POVM margin of Theorem~\ref{thm:highd}(2) lies at $(1 - 1/d)/(81920 d^6)$, below the cropped range), Theorem~\ref{thm:qutrit} reaches $6.71\%$ at $d = 3$ purely analytically, and Theorem~\ref{thm:qubit} reaches $12.19\%$ for two-qubit all-POVM Bell locality (compare the prior $d = 2$ projective locality lower bound~\cite{Eriksson2026} and Bell-violation upper bound~\cite{Designolle2023}).}
+\label{fig:dim-scaling}
+\end{figure}
+
+\section{Two Successive Extensions of the Two-Qubit Model}\label{sec:qubit}
+
+We prove Theorem~\ref{thm:qubit}. For two-qubit Werner states $W_2(v)$, let $B$ denote binary projective measurements, $T$ measurements with at most three outcomes together with all coplanar POVMs (whose effect Bloch vectors lie in a setting-dependent plane through the origin), and $G$ arbitrary POVMs. We work first with finite families, invoking Section~\ref{subsec:borel} at the end.
+
+\subsection{A one-sided convex inclusion}\label{subsec:qubit-inclusion}
+
+Write qubit POVM effects as $E_i = a_i I + \bvec{b}_i \cdot \boldsymbol{\sigma}$ on Alice and $B_j = c_j I + \bvec{d}_j \cdot \boldsymbol{\sigma}$ on Bob, where $\boldsymbol{\sigma}$ is the vector of Pauli matrices, $a_i \ge \|\bvec{b}_i\|$, $\sum_i a_i = 1$, $\sum_i \bvec{b}_i = \bvec{0}$, and analogously for Bob. The target correlations of $W_2(v)$ are $a_i c_j - v\,\bvec{b}_i \cdot \bvec{d}_j$. For the outcome labels of one Alice measurement, define two sets of mass-and-moment arrays:
+\begin{itemize}
+  \item $H$ consists of $(\E[f_i], \E[X f_i])_i$ for $X \sim \Unif(S^2)$ and arbitrary probability response vectors $(f_i(X))$. It is compact and convex by weak-$*$ compactness of bounded responses and continuity of these moments.
+  \item $P(R)$ is the convex hull of arrays placing mass $1/2$ and moments $\pm R\bvec{n}/2$ on the two outputs of a binary projective measurement along a unit axis $\bvec{n} \in S^2$, followed by any relabeling (including assigning both signs to the same label). As the convex hull of a compact set in finite dimension, $P(R)$ is compact and convex.
+\end{itemize}
+
+Suppose a Bell-local model at visibility $R$ exists for measurement classes $B \times \mathcal{Y}$. To extend Alice's class to $\mathcal{X}$ at visibility $v$, it suffices that for every measurement in $\mathcal{X}$,
+\begin{equation}\label{eq:qubit-incl}
+  (a_i, v\bvec{b}_i)_i \in (1 - \alpha)H + \alpha P(R)
+\end{equation}
+with one setting-independent weight $\alpha \in [0, 1]$. In the first branch Bob responds via Born probabilities $c_j - X \cdot \bvec{d}_j$; in the second, Alice randomly selects a binary projective measurement and relabels its output according to a finite convex decomposition of her point in $P(R)$, running one common $B \times \mathcal{Y}$ local model on the union of all binary axes arising across Alice's decompositions against Bob's entire family. Crucially, Alice's marginal may differ between the two branches---only their $\alpha$-weighted mixture must equal $(a_i)$---while both the hidden-variable law and Bob's response remain completely independent of Alice's setting.
+
+Starting from $B \times B$, we apply this extension twice: first to Bob (giving $B \times \mathcal{Y}_1$ at $R_1$), then to Alice (giving $\mathcal{X}_2 \times \mathcal{Y}_1$ at $R_2$). With inner and outer weights $\alpha_1, \alpha_2$, the three global branch probabilities are $1 - \alpha_2$, $\alpha_2(1 - \alpha_1)$, and $\alpha_2\alpha_1$, with Alice's outer binary decomposition feeding both of the last two branches. No separate $\sqrt{2/3}$ projective-simulation shrinkage of Bob's POVMs is ever needed.
+
+\subsection{Dual reduction to at most four directions}\label{subsec:dual-red}
+
+For a linear functional with scalar coefficients $t_i$ and vector coefficients $\bvec{w}_i \in \R^3$, the support functions of $H$ and $P(R)$ are
+\[
+  \E\max_i(t_i + \bvec{w}_i \cdot X), \qquad \max_{i, j}\frac{t_i + t_j + R\|\bvec{w}_i - \bvec{w}_j\|}{2}
+\]
+(the second maximum includes $i = j$). On the left-hand side of~\eqref{eq:qubit-incl}, because $\sum_i \bvec{b}_i = \bvec{0}$ and $\|\bvec{b}_i\| \le a_i$, the linear test is bounded above by
+\[
+  L = \min_{\bvec{c} \in \R^3}\max_i\bigl\{t_i + v\|\bvec{w}_i - \bvec{c}\|\bigr\},
+\]
+where the minimum is attained by coercivity for $v > 0$. Subtract a minimizing center $\bvec{c}$ from all $\bvec{w}_i$ and $L$ from every $t_i$, reducing all test values by $L$ (since $\E[X] = \bvec{0}$ and $\sum_i \bvec{b}_i = \bvec{0}$). Discarding inactive labels can only decrease the resource support functions, and if any active $\bvec{w}_i = \bvec{0}$ then always reporting that label gives $0$ in both resources.
+
+Otherwise, the remaining coefficients have the form $(-v r_i, r_i u_i)$ with $r_i > 0$ and $\|u_i\| = 1$. The convex hull of $\{u_i\}$ must contain $\bvec{0}$ (otherwise nudging $\bvec{c}$ toward a strict separating direction would decrease every active term). By Carath\'eodory's theorem, retain a minimal balanced subset of at most four directions. Setting $t = \alpha/(1 - \alpha)$, it suffices by convex separation to prove
+\begin{equation}\label{eq:dual-test}
+  \mathcal{H} + t\mathcal{P} \ge 0, \qquad
+  \mathcal{H} = \E\max_i r_i(u_i \cdot X - v), \qquad
+  \mathcal{P} = \max_{i, j}\frac{R\|r_i u_i - r_j u_j\| - v(r_i + r_j)}{2}.
+\end{equation}
+All reductions act strictly on the dual test; the radii $r_i > 0$ may be unequal.
+
+\begin{remark}[Short geometric proof of the Haar steering bound at $v = 1/2$]\label{rem:haar-half}
+To verify the qubit steering input~\cite{Renner2024,ZhangChitambar2024} directly from~\eqref{eq:dual-test}, assign $X \in S^2$ to a site maximizing $u_i \cdot X$. Balance places each spherical Voronoi cell inside the hemisphere around its site $u_i$. Along each azimuth from $u_i$, the cell cuts out a polar interval $[0, \theta]$ with $\theta \le \pi/2$ (being an intersection of hemispheres containing $u_i$). Under area measure, the mean projection on $[0, \theta]$ is $(1 + \cos\theta)/2 \ge 1/2$, so at $v = 1/2$ every interval contributes nonnegatively even after weighting by $r_i$, proving~\eqref{eq:dual-test} with $t = 0$.
+\end{remark}
+
+\subsection{The planar edge estimate}\label{subsec:planar-edge}
+
+If a balanced pair suffices, it is antipodal: assigning each hemisphere to its pole gives $\mathcal{H} \ge (r_i + r_j)(1/2 - v)/2$, while $\mathcal{P} \ge (r_i + r_j)(R - v)/2$, so the pair is covered whenever
+\begin{equation}\label{eq:antipodal}
+  (1 + t)v \le \frac{1}{2} + t R.
+\end{equation}
+
+Now consider three sites forming a nonobtuse triangle of circumradius $r_{\mathrm{circ}}$ in their plane. Denote the triangle angles by $\pi x_e$ opposite edges $e$, so $0 \le x_e \le 1/2$ and $\sum_e x_e = 1$; the half-length of edge $e = ij$ is $l_e = r_{\mathrm{circ}}\sin(\pi x_e)$, and the inscribed angle $\pi x_e$ subtends central angle $2\pi x_e$ at the circumcenter. Partition $S^2$ in azimuth about the circumcenter by assigning each point to the nearest projected site, splitting each central gap $2\pi x_e$ into two half-gaps of angle $\pi x_e$. The normal component has mean zero on every sector, while the projected radial coordinate is independent of azimuth and has mean $\pi/4$ (since the normal coordinate is uniform on $[-1, 1]$). Integrating the cosine over each half-gap of angle $\pi x_e$ gives
+\[
+  \mathcal{H} \ge \sum_{e = ij}\frac{r_i + r_j}{2}\left(\frac{l_e}{4} - v x_e\right), \qquad
+  \mathcal{P} \ge \frac{r_i + r_j}{2}(R l_e - v) \quad \text{for every } e,
+\]
+where the second inequality follows by squaring $\|r_i u_i - r_j u_j\| \ge (r_i + r_j)l_e$ (since $\|u_i - u_j\| = 2 l_e$ and $(r_i - r_j)^2(1 - l_e^2) \ge 0$). Putting $k = v/R$ and $b = t R$, it therefore suffices to find nonnegative allocations $p_e$ summing to $b$ such that
+\begin{equation}\label{eq:edge-alloc}
+  \frac{l_e}{4} - v x_e + p_e(l_e - k) \ge 0 \qquad \text{for each } e.
+\end{equation}
+Indeed, multiplying~\eqref{eq:edge-alloc} by $(r_i + r_j)/2$, noting that $p_e(l_e - k) = (p_e / R)(R l_e - v)$, and summing over all three edges yields $\mathcal{H} + (b/R)\mathcal{P} = \mathcal{H} + t\mathcal{P} \ge 0$ simultaneously for arbitrary positive dual radii $r_i > 0$. The allocations $p_e$ only weight lower bounds for the maximum $\mathcal{P}$ and do not affect the setting-independent branch weight $\alpha$.
+
+For three balanced sites, the circumcircle is a great circle ($r_{\mathrm{circ}} = 1$). A preliminary estimate for four balanced sites discards one vertex: let $\bvec{s}_0 = \sum_i u_i$ and choose balancing probabilities $\lambda_i \ge 0$ ($\sum_i \lambda_i u_i = \bvec{0}$). Each $\lambda_i \le 1/2$ by the triangle inequality, so $\bvec{s}_0 / 2 = \sum_i (1/2 - \lambda_i)u_i$ is a convex combination, whence $\bvec{s}_0 \cdot u_i \ge \|\bvec{s}_0\|^2 / 2$ for some $i$. Deleting that vertex leaves a triple whose sum has norm at most $1$ (the same holds for three balanced sites via $\bvec{s}_0 = \sum_i (1 - 2\lambda_i)u_i$). The sum of squared edge lengths of such a triple is at least $9 - 1 = 8$, and no squared edge exceeds $4$, so the triangle is nonobtuse with $r_{\mathrm{circ}} \ge \sqrt{2 / \sum_e \sin^2(\pi x_e)}$. Replacing $r_{\mathrm{circ}}$ by this lower bound defines the \emph{reduced triangle certificate}, valid for $G$.
+
+\subsection{Two sharp planar estimates}\label{subsec:two-planar}
+
+For $R \in [0.55, 0.70]$, define the one-sided elevation maps
+\[
+  M_b(R) = \frac{R(1/2 + b)}{R + b}, \qquad F(R) = M_{b_{\mathrm{red}}}(R), \qquad U(R) = M_{b_{\mathrm{tr}}}(R),
+\]
+where $b_{\mathrm{red}} = \sqrt{6}/4$ and $b_{\mathrm{tr}} = (1 + 2\sqrt{3})/4$. We prove that $F(R)$ is the exact optimum of the reduced triangle certificate, and $U(R)$ is the exact optimum of~\eqref{eq:qubit-incl} for the class $T$.
+
+For the reduced test and the great-circle test, respectively, take
+\[
+  \begin{array}{c|c|c|c}
+  \text{Certificate} & g(x) \le l_e \;(x = x_e) & s = g(1/3) & b \\ \hline
+  \text{Reduced} & \sqrt{2(1 - \cos\pi x)/(2 - \cos\pi x)} & \sqrt{2/3} & b_{\mathrm{red}} = \sqrt{6}/4 \\
+  \text{Great circle} & \sin(\pi x) & \sqrt{3}/2 & b_{\mathrm{tr}} = (1 + 2\sqrt{3})/4
+  \end{array}
+\]
+For the first row, writing $A = \pi x$ and $B', C'$ for the other two angles gives $\sin^2 B' + \sin^2 C' = 1 + \cos A\cos(B' - C') \le 1 + \cos A$, proving $l_e \ge g(x_e)$. In both rows, $1/2 + b(1 - s) = 3s/4$. The equilateral case of~\eqref{eq:edge-alloc} requires $(1 + t)v \le 3s/4 + t R s$; combining with~\eqref{eq:antipodal} gives the unique maximum common value $v = M_b(R)$ at $t = b/R$ (since $1/2 < R < 3/4$). For the great circle, these two tests are necessary even for~\eqref{eq:qubit-incl}: take unit vector coefficients along an antipodal pair or a regular planar trine, zero scalar coefficients, and the POVM $(I + u_i \cdot \boldsymbol{\sigma})/N$ ($N = 2, 3$); the target value is $v$, while the resource supports equal $(1/2, R)$ and $(3\sqrt{3}/8, R\sqrt{3}/2)$.
+
+To prove feasibility in each row, put $x_0 = 1/3$, $z = x - x_0$, $c_0 = 1/4 + b/3$, $k = v/R$, and
+\[
+  D = \frac{c_0 g'(x_0) - v}{k - s} = b + \frac{c_0 g'(x_0) - 3s/4}{k - s}, \qquad p(x) = \frac{b}{3} + D z,
+\]
+using $s < k < 1$ and $v = 1/2 + b - bk$. Substituting the endpoints $R \in \{0.55, 0.70\}$ into $k = (1/2 + b)/(R + b)$ (with $\pi > 3.14159$ and five-decimal square-root brackets verified by squaring) gives $g'(x_0) = \pi\sqrt{2}/3$, $0.847 < k < 0.958$, $D/c_0 > 9/4$ in the reduced row, and $g'(x_0) = \pi/2$, $0.889 < k < 0.9701$, $D/c_0 > 6.7$ in the great-circle row. With $l_e = g(x)$ and $p_e = p(x)$, the left-hand side of~\eqref{eq:edge-alloc} equals
+\begin{equation}\label{eq:planar-poly}
+  (c_0 + D z)(g(x) - s) - c_0 g'(x_0)z.
+\end{equation}
+If $c_0 + D z \le 0$, then $z < 0$ and both terms are nonnegative. Otherwise:
+\begin{itemize}
+  \item \textbf{Great circle:} Taylor's inequality gives $g(x) - s \ge (\pi/2)z(1 - \pi z)$, so~\eqref{eq:planar-poly} is at least $(\pi/2)z^2[D(1 - \pi z) - c_0\pi] \ge 0$, since $z \le 1/6$ and $6.7(1 - \pi/6) > \pi$.
+  \item \textbf{Reduced row:} Writing $y = \tan(\pi x/2) \in [0, 1]$, we compute
+  \[
+    g'(x) = \frac{\pi\cos(\pi x/2)}{(1 + 2\sin^2(\pi x/2))^{3/2}}, \qquad
+    -\frac{g''(x)}{g'(x)} = \frac{\pi}{2}\left(y + \frac{6y}{1 + 3y^2}\right) \le \frac{5\pi}{4} < 4,
+  \]
+  because the parenthesized function has derivative at least $1/4$ on $[0, 1]$. Integrating from $x_0$ gives $g(x) - s \ge g'(x_0)(1 - e^{-4z})/4$ for both signs of $z$. It remains to verify $(1 + D z/c_0)(1 - e^{-4z}) \ge 4z$. Using $1 \le u\coth u \le 1 + u^2/3$ (proved by differentiating $u\cosh u - \sinh u$ and $(1 + u^2/3)\sinh u - u\cosh u$ for $u > 0$, plus evenness) with $u = 2z$, we obtain $4z/(1 - e^{-4z}) \le 1 + 2z + 4z^2/3 \le 1 + (20/9)z$ for $z \in (0, 1/6]$ and $4z/(1 - e^{-4z}) \ge 1 + 2z$ for $z < 0$. Since $D/c_0 > 9/4 > 20/9 > 2$,~\eqref{eq:planar-poly} is nonnegative.
+\end{itemize}
+
+The preliminary allocations $p(x_e)$ sum to $b$. Setting any negative entry to zero preserves~\eqref{eq:edge-alloc}, because $p(x) < 0$ occurs only at $x < 1/3$, where concavity and $v < M_b(0.70) < 3s/4$ yield $g(x)/4 \ge (3s/4)x \ge v x$; the resulting sum is at least $b$. Any edge requiring a strictly positive allocation has $x > 1/3$ and $g(x) > k$ by~\eqref{eq:planar-poly}. At most two edges satisfy $x > 1/3$, and each permits $p_e = b/2$ (and edges with $g(x_e) > k$ remain feasible for all larger $p_e$), since the concave function $(1/4 + b/2)g(x) - vx - bk/2$ is nonnegative at $g(x) = k$ by~\eqref{eq:planar-poly} and vanishes at $x = 1/2$ (where $g(1/2) = 1$ and $v + bk = 1/2 + b$). Hence the minimum feasible allocations sum to at most $b$, so interpolating within each feasible interval achieves total $b$, and increasing $g(x_e)$ to $l_e$ preserves~\eqref{eq:edge-alloc}.
+
+For any coplanar POVM with arbitrarily many outcomes, spectrally refine into multiples of $I + u_i \cdot \boldsymbol{\sigma}$ lying in the plane (splitting any scalar effect along an in-plane axis). At fixed directions, the weights form a polytope defined by nonnegativity, unit sum, and two scalar balance equations, so every extreme point has at most three positive weights. Randomizing over extreme points and merging labels proves the full claim for $T$, including sharpness within~\eqref{eq:qubit-incl}.
+
+\subsection{Retaining the fourth direction via nearest-face and south-cap partitioning}\label{subsec:fourth-dir}
+
+The reduced certificate sacrifices visibility whenever the retained triangle lies on a small circle. Using the nearest face of the tetrahedron to control the opposite vertex and assigning that vertex a spherical cap (Figure~\ref{fig:tet-cap}) proves~\eqref{eq:qubit-incl} for $G$ at both nested steps:
+\begin{equation}\label{eq:tet-steps}
+  b = \frac{17}{20}, \qquad R_0 = 0.6888, \qquad
+  R_1 = M_b(R_0) = \frac{23247}{38470}, \qquad
+  R_2 = M_b(R_1) = \frac{627669}{1118930}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.12, font=\scriptsize]
+  \def\Rs{2.35}
+  \def\hval{0.72}
+  \def\rcirc{2.237}
+  \def\zcap{-1.74}
+  \def\rcap{1.58}
+
+  \begin{scope}
+    \clip (0, 0) circle (\Rs);
+    \fill[orange!20] (-\Rs, -\Rs) rectangle (\Rs, \zcap);
+    \fill[green!10] (-\Rs, \zcap) rectangle (\Rs, \Rs);
+  \end{scope}
+
+  \fill[blue!10] (0, 0) circle (\hval);
+  \draw[blue!55!black, densely dashed] (0, 0) circle (\hval);
+  \draw[black!80, thick] (0, 0) circle (\Rs);
+
+  \draw[green!42!black, thick] (-\rcirc, \hval) -- (\rcirc, \hval);
+  \draw[green!42!black, dashed, thin] (0, \hval) ellipse ({\rcirc} and {0.32});
+  \draw[orange!70!black, thick] (-\rcap, \zcap) -- (\rcap, \zcap);
+  \draw[orange!70!black, dashed, thin] (0, \zcap) ellipse ({\rcap} and {0.20});
+
+  \coordinate (U1) at (-1.85, 0.90);
+  \coordinate (U2) at (1.92, 0.87);
+  \coordinate (U3) at (0.36, 0.43);
+  \coordinate (U4) at (0.88, -2.18);
+
+  \draw[black!55, thin] (U1) -- (U2) -- (U3) -- cycle;
+  \draw[black!45, densely dotted] (U1) -- (U4) (U2) -- (U4) (U3) -- (U4);
+
+  \draw[->, black!70, thin] (0, -2.62) -- (0, 2.72) node[above] {$z$};
+  \fill[black] (0, 0) circle (1.3pt) node[below left] {$O$};
+  \fill[blue!60!black] (0, \hval) circle (1.4pt);
+  \fill[green!40!black] (U1) circle (1.8pt) node[above left, xshift=-9pt, yshift=1pt] {$u_1$};
+  \fill[green!40!black] (U2) circle (1.8pt) node[above right, xshift=2pt] {$u_2$};
+  \fill[green!40!black] (U3) circle (1.8pt) node[below left, xshift=1pt, yshift=-1pt, fill=blue!10, inner sep=0.5pt] {$u_3$};
+  \fill[orange!70!black] (U4) circle (2.0pt) node[below right] {$u_4 = (\bvec{r}, -a_{\mathrm{opp}})$};
+
+  \draw[<->, blue!60!black, thin] (-0.26, 0) -- (-0.26, \hval);
+  \node[anchor=east, text=blue!60!black] at (-1.05, 0.08) {$h \le \frac{1}{3}$};
+  \draw[->, blue!60!black, thin] (-1.02, 0.12) -- (-0.30, 0.34);
+  \draw[<->, green!40!black, thin] (0.04, 1.06) -- (1.76, 1.06);
+  \node[anchor=south west, text=green!40!black, font=\scriptsize] at (0.08, 1.12) {$r_{\mathrm{circ}}$};
+  \node[anchor=west, align=left, text=green!40!black] at (2.52, 2.15) {$r_{\mathrm{circ}} = \sqrt{1 - h^2}$};
+
+  \node[anchor=west, align=left, text=green!35!black] at (2.52, 1.35) {Upper sphere $z > -1 + 2q$:\\azimuthal sectors on $z = h$\\assigned to $u_1, u_2, u_3$};
+  \node[anchor=west, align=left, text=blue!55!black] at (2.52, 0.00) {Inscribed ball of radius $h$\\tangent at $(0, 0, h)$ forces\\$a_{\mathrm{opp}} \ge 3h - 4h^3$};
+  \node[anchor=west, align=left, text=orange!70!black] at (2.52, -1.65) {South cap $z \le -1 + 2q$:\\assigned to $u_4$ with\\$a_{\mathrm{opp}}(1 - q) > v$};
+\end{tikzpicture}
+\caption{Bloch-sphere nearest-face and south-cap tetrahedral partition (\S\ref{subsec:fourth-dir}). Tangency of the centered inscribed ball of radius $h \le 1/3$ to the nearest face at $z = h$ bounds both the face angles and the south-pole depth $a_{\mathrm{opp}} \ge 3h - 4h^3$, allowing a south cap $z \le -1 + 2q$ to be assigned exclusively to $u_4$ with strictly positive margin.}
+\label{fig:tet-cap}
+\end{figure}
+Write $(R, v)$ for either step $(R_0, R_1)$ or $(R_1, R_2)$, with $k = v/R$ and $t = b/R$, so $v + bk = 1.35$. The two pairs $(v, k)$ satisfy
+\[
+  (v, k) \in (0.60428, 0.60430)\times(0.87730, 0.87731)
+  \quad\text{and}\quad
+  (0.56095, 0.56096)\times(0.92828, 0.92829).
+\]
+Antipodal pairs satisfy~\eqref{eq:antipodal} with equality; a minimal balanced set of four directions forms a tetrahedron containing $\bvec{0}$ strictly in its interior (and a balanced triple without antipodes is included below with $h = 0$).
+
+\paragraph{\textbf{Geometry of the nearest face.}}
+Let $h$ be the least distance from the origin to a face plane of the tetrahedron. The centered ball of radius $h$ lies inside the tetrahedron. Each barycentric weight of the origin equals the distance $d_F \ge h$ to the opposite face divided by the corresponding altitude (at most $d_F + 1$), hence is at least $d_F/(d_F + 1) \ge h/(1 + h)$, giving $h \le 1/3$. Rotate so that the nearest face lies in the horizontal plane $z = h$, with circumradius $r_{\mathrm{circ}} = \sqrt{1 - h^2}$ and opposite vertex $u_4 = (\bvec{r}, -a_{\mathrm{opp}})$, $a_{\mathrm{opp}} > 0$. The point of tangency $(0, 0, h)$ with the inscribed ball is the circumcenter and lies inside the face, so the face triangle is nonobtuse. For each face angle $\pi x$ and opposite half-length $l = r_{\mathrm{circ}}\sin(\pi x)$, we prove
+\begin{equation}\label{eq:tet-geom}
+  a_{\mathrm{opp}} \ge 3h - 4h^3, \qquad \cos(\pi x) \ge \frac{2h^2}{1 - 2h^2}.
+\end{equation}
+Indeed, for any horizontal unit vector $\bvec{n}$, let $D > 0$ bound the horizontal projections of the three face vertices along $\bvec{n}$ and set $p = \bvec{n} \cdot \bvec{r}$. In coordinates $(y, z)$ along $\bvec{n}$ and the vertical axis, all four vertices satisfy
+\[
+  (a_{\mathrm{opp}} + h)y + (p - D)z \le a_{\mathrm{opp}} D + h p.
+\]
+Since $(0, 0)$ lies in the tetrahedron, $a_{\mathrm{opp}} D + h p \ge 0$; maximizing the left-hand side over the inscribed ball $y^2 + z^2 \le h^2$, squaring, and cancelling the positive factor $a_{\mathrm{opp}} + h$ gives
+\begin{equation}\label{eq:ball-support}
+  (a_{\mathrm{opp}} - h)D^2 + 2 h p D \ge h^2(a_{\mathrm{opp}} + h).
+\end{equation}
+First choose $\bvec{n}$ opposite $\bvec{r}$ (arbitrary if $\bvec{r} = \bvec{0}$) and $D = r_{\mathrm{circ}}$. Writing $\theta = \arcsin h$ and $\gamma = \arcsin a_{\mathrm{opp}}$,~\eqref{eq:ball-support} becomes $\sin(\gamma - 2\theta) \ge \sin\theta$, so $\gamma \ge 3\theta$, proving the first inequality in~\eqref{eq:tet-geom}. Next take $\bvec{n}$ as the outward normal to a face edge in the plane $z = h$, where $D = r_{\mathrm{circ}}\cos(\pi x) > 0$ (uniqueness of supporting planes at the tangency point). Replacing $p$ by its upper bound $\sqrt{1 - a_{\mathrm{opp}}^2}$ in~\eqref{eq:ball-support} and taking the positive root (since $a_{\mathrm{opp}} > h$) gives
+\[
+  D \ge \frac{h(a_{\mathrm{opp}} + h)}{r_{\mathrm{circ}} + \sqrt{1 - a_{\mathrm{opp}}^2}} = h\tan\!\left(\frac{\gamma + \theta}{2}\right) \ge h\tan(2\theta),
+\]
+proving the second inequality in~\eqref{eq:tet-geom}. For three balanced sites, take $h = 0$, $r_{\mathrm{circ}} = 1$, and omit the fourth site.
+
+\paragraph{\textbf{Integration on the sphere.}}
+Choose $(q, A)$ from Table~\ref{tab:cap-table} according to $h$ and assign the south cap $z \le -1 + 2q$ to $u_4$. When $q > 0$, its contribution to $\mathcal{H}$ equals its radius $r_4$ times $q[a_{\mathrm{opp}}(1 - q) - v]$. By~\eqref{eq:tet-geom}, $a_{\mathrm{opp}}(1 - q)$ is at least $0.610554375$ and $0.61743552$ in the two positive-cap rows of Table~\ref{tab:cap-table}, respectively, hence exceeds $v$ in both steps. On the complement $z > -1 + 2q$, use the azimuthal partition of Section~\ref{subsec:planar-edge} for the three face vertices. The vertical term integrates to $h q(1 - q)$ before multiplying by the azimuthal fraction, while the radial integral lost to the south cap is at most $\frac{1}{2}\int_0^{2q}\sqrt{2u}\,du = \frac{4}{3}q^{3/2}$. Since the full radial mean is $\pi/4$, any $A \le 1/4 - 4 q^{3/2}/(3\pi)$ is valid. Setting $\tilde{v} = (1 - q)(v - q h)$, each half-gap contributes at least half its endpoint radius times $A l - \tilde{v} x$. Thus it suffices to find nonnegative $p_e$ summing to $b$ on the three face edges satisfying
+\begin{equation}\label{eq:cap-edge}
+  A l - \tilde{v} x + p_e(l - k) \ge 0.
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Height range $h$ & $q$ & $A$ & $r_{\mathrm{circ}}$ (lower) & $3 c_{\mathrm{f}} s - \tilde{v} - bk$ (lower) & $D_1 / c_{\mathrm{f}}$ (lower) \\
+\midrule
+$[0, 0.225]$ & $0$ & $0.250$ & $0.97435$ & $0.00008$ & $5.6$ \\
+$(0.225, 0.26]$ & $0.03$ & $0.247$ & $0.96560$ & $0.00380$ & $5.4$ \\
+$(0.26, 1/3]$ & $0.13$ & $0.230$ & $0.94280$ & $0.00970$ & $5.2$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact parameter bands and rational lower bounds for the nearest-face and south-cap dual proof of~\eqref{eq:cap-edge} across both elevation steps~\eqref{eq:tet-steps}.}
+\label{tab:cap-table}
+\end{table}
+
+\paragraph{\textbf{Edges at or below $k$.}}
+Set $s = r_{\mathrm{circ}}\sqrt{3}/2$, $c_{\mathrm{f}} = A + b/3$, and $D_1 = (c_{\mathrm{f}} r_{\mathrm{circ}}\pi/2 - \tilde{v})/(k - s)$; in both steps $s < k$. Using $\tilde{v} + bk = 1.35 - q[v + (1 - q)h]$, the lower bounds on $v, h, r_{\mathrm{circ}}$, and $\sqrt{3}/2 > 0.86602$ verify the margin column in Table~\ref{tab:cap-table}---in particular, the tightest first row ($3 c_{\mathrm{f}} s - 1.35 > 0.00008$) follows by squaring via $(1.60)^2 (3/4)(1 - 0.225^2) - (1.35 + 0.00008)^2 = 0.0000839936 > 0$. Substituting the lower $r_{\mathrm{circ}}$, left endpoint of $h$, $\pi > 3.14159$, $\sqrt{3}/2 > 0.86602$, and the upper pair $(v, k)$ for each step separately verifies the $D_1 / c_{\mathrm{f}}$ column by exact rational comparison.
+
+Setting $z = x - 1/3$ and $p(x) = b/3 + D_1 z$, the left-hand side of~\eqref{eq:cap-edge} becomes
+\[
+  \frac{3 c_{\mathrm{f}} s - \tilde{v} - bk}{3} + (c_{\mathrm{f}} + D_1 z)(l - s) - c_{\mathrm{f}} r_{\mathrm{circ}}\frac{\pi}{2} z.
+\]
+If $c_{\mathrm{f}} + D_1 z \le 0$, every term is nonnegative. Otherwise, $l - s \ge r_{\mathrm{circ}}(\pi/2)z(1 - \pi z)$. Whenever $l \le k$, we have $x \le 0.45$ because $0.9428\cos(\pi/20) > 0.929 > k$ (using $\cos u \ge 1 - u^2/2$). Thus $z \le 7/60$ and $D_1(1 - \pi z) \ge c_{\mathrm{f}}\pi$ since $\pi/(1 - 7\pi/60) < 5 < 5.2 \le D_1/c_{\mathrm{f}}$, proving~\eqref{eq:cap-edge}. Setting negative allocations to zero preserves feasibility since $x < 1/3$ implies $A l \ge 3 A s x \ge \tilde{v} x$ by concavity and Table~\ref{tab:cap-table}. If all three edges have $l \le k$, the total is now at least $b$, and since $l - k \le 0$, decreasing the allocations to sum to $b$ preserves feasibility. In particular, this scalar check proves $A l - \tilde{v} x \ge 0$ at $l = k$ for every fixed height $h$.
+
+\paragraph{\textbf{A face edge with half-length $l > k$.}}
+Here $\mathcal{P} \ge 0$ automatically. If $h \ge 2v - 1$, use the full spherical Voronoi assignment of Remark~\ref{rem:haar-half}: since the tetrahedron contains the ball of radius $h$, for every unit vector $X$ we have $h X \in \mathrm{conv}\{u_1, \dots, u_4\}$ and hence $\max_j u_j \cdot X \ge (h X)\cdot X = h$. At the far endpoint of every radial interval from $u_i$, the winning projection is therefore at least $h$, so the interval mean projection is at least $(1 + h)/2 \ge v$, yielding $\mathcal{H} \ge 0$.
+
+Otherwise $h < 2v - 1$, which places $h$ in the first row of Table~\ref{tab:cap-table} ($q = 0$, $A = 1/4$, $\tilde{v} = v$). Let $x_k \in (1/3, 1/2)$ solve $r_{\mathrm{circ}}\sin(\pi x_k) = k$. Since $l/4 - v x_k \ge 0$ by the preceding check, concavity gives $l/4 - vx \ge 0$ on $[0, x_k]$. For $x \ge x_k$ (at most two edges; if only one, it receives the full $b$ since $l > k$), we show $p_e = b/2$ suffices. By~\eqref{eq:tet-geom}, every face angle satisfies $x \le x_* = \arccos(C)/\pi$ with $C = 2h^2/(1 - 2h^2)$ and $l_* = r_{\mathrm{circ}}\sin(\pi x_*) = \sqrt{(2 - C - C^2)/2}$, so for the concave function $(1/4 + b/2)r_{\mathrm{circ}}\sin(\pi x) - vx - bk/2$ it suffices to check the right endpoint $x_*$. By $v + bk = 1.35$, the desired inequality reduces to
+\[
+  0.675(1 - l_*) \le v\left(\frac{1}{2} - x_*\right).
+\]
+Equality holds at $h = 0$. For $h > 0$, use $1/2 - x_* = \arcsin(C)/\pi \ge C/\pi$ and $1 - l_* = C(1 + C)/[2(1 + l_*)]$. In the first step, $h < 0.209$, $C < 0.096$, $l_* > 0.973$; in the second, $h < 0.122$, $C < 0.031$, $l_* > 0.991$. In both steps, $0.675\pi(1 + C)/[2(1 + l_*)] < v$ using $\pi < 22/7$. This proves~\eqref{eq:cap-edge} and both steps of~\eqref{eq:tet-steps}.
+
+\subsection{Certified visibilities and the scope of optimality}\label{subsec:qubit-summary}
+
+Appendix~\ref{app:verify} certifies the whole-sphere projective input $R_0 = 0.6888$ by elementary integer arithmetic from the public data of~\cite{Eriksson2026}. Applying Section~\ref{subsec:qubit-inclusion} twice, using~\eqref{eq:tet-steps} or the ternary map $U$ of Section~\ref{subsec:two-planar} as appropriate, yields the certified two-qubit Bell-locality lower bounds in Table~\ref{tab:qubit-bounds} (also valid with the parties exchanged; white-noise dilution covers all smaller nonnegative visibilities).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Measurement classes ($A \times B$) & Exact expression & Strict lower bound \\
+\midrule
+$G \times B$ (All-POVM $\times$ Projective) & $R_1 = M_{17/20}(R_0) = \frac{23247}{38470}$ & $0.60428905$ \\
+$T \times B$ (Ternary/Coplanar $\times$ Projective) & $U(R_0)$ & $0.61674569$ \\
+$G \times G$ (All-POVM $\times$ All-POVM) & $R_2 = M_{17/20}(R_1) = \frac{627669}{1118930}$ & $0.56095466$ \\
+$G \times T$ (All-POVM $\times$ Ternary/Coplanar) & $U(R_1)$ & $0.56765578$ \\
+$T \times T$ (Ternary/Coplanar $\times$ Ternary/Coplanar) & $U(U(R_0))$ & $0.57519236$ \\
+\bottomrule
+\end{tabular}
+\caption{Certified analytical lower bounds on the two-qubit Werner Bell-locality threshold $W_2(v)$ from the self-contained projective input $R_0 = 0.6888$ (Theorem~\ref{thm:qubit}).}
+\label{tab:qubit-bounds}
+\end{table}
+
+Note that the mixed class $G \times T$ first reaches $G \times B$ at $R_1$ and then applies $U$ to the remaining projective party, requiring no third input to the cap estimate. As an independent benchmark, the simpler reduced triangle certificate alone yields $F(R_0) > 0.58885518$, $F(F(R_0)) > 0.54529738$, and $U(F(R_0)) = F(U(R_0)) > 0.55816515$ (the maps $M_b$ commute because in reciprocal coordinates they multiply $1/R - 2$ by $b/(b + 1/2)$; the decimals follow by bracketing $\sqrt{3}$ and $\sqrt{6}$ to eleven digits by squaring). The separate interval-arithmetic and rational verifiers of Appendix~\ref{app:verify} independently cross-check the reduced two-step construction at $v = 0.5451$.
+
+By comparison, shrinking one party's measurements by $\sqrt{2/3}$ for projective simulation~\cite{Hirsch2017,Oszmaniec2017} feeds input $R_0\sqrt{2/3}$ into a single use of~\eqref{eq:qubit-incl}, whose antipodal--trine upper bound $U(R_0\sqrt{2/3}) < 0.541494$ lies strictly below both $0.5451$ and $0.56095466$ (Figure~\ref{fig:qubit-curves}). Even without the exact-integer supplement of Appendix~\ref{app:verify}, substituting Designolle et al.'s projective bound $R = 0.68745$~\cite{Designolle2023} into the purely analytic reduced-triangle map $F(F(R))$ already gives $F(F(0.68745)) > 0.5450 > 1/2$, independently certifying two-qubit steering--Bell separation. For two successive universal inclusions~\eqref{eq:qubit-incl}, monotonicity of $P(R)$ and Section~\ref{subsec:two-planar} place an upper ceiling equal to $U(U(R_0)) \approx 0.575192$ on this two-branch scheme itself (with attainability for unrestricted four-direction POVMs conjectured in Conjecture~\ref{conj:trine}); this constrains only the specified two-branch simulation protocol and places no upper bound on the general all-POVM Bell-locality threshold of $W_2(v)$. Extending to arbitrary settings and standard Borel outcomes via Section~\ref{subsec:borel} completes the proof of Theorem~\ref{thm:qubit}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,
+  height=6.75cm,
+  xlabel={Input projective Bell-locality visibility $R$},
+  ylabel={Certified all-POVM visibility $v$},
+  xmin=0.50, xmax=0.738,
+  ymin=0.380, ymax=0.735,
+  xtick={0.50, 0.55, 0.60, 0.65, 0.6888},
+  xticklabels={$0.50$, $0.55$, $0.60$, $0.65$, $R_0$},
+  ytick={0.4167, 0.4583, 0.50, 0.56095, 0.60, 0.65, 0.6961},
+  yticklabels={$\frac{5}{12}$, $0.458$, $\mathbf{0.50}$, $\mathbf{0.56095}$, $0.60$, $0.65$, $0.696$},
+  grid=major,
+  grid style={black!10, thin},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  legend style={
+    at={(0.015,0.885)}, anchor=north west,
+    legend columns=1,
+    font=\fontsize{5.5}{6.1}\selectfont,
+    fill=white, fill opacity=0.96, draw=black!35,
+    cells={anchor=west},
+    inner sep=1.8pt, row sep=-0.5pt
+  },
+  clip=true
+]
+\addplot[draw=none, fill=green!6, forget plot] coordinates {(0.50,0.380) (0.738,0.380) (0.738,0.50) (0.50,0.50)} \closedcycle;
+\addplot[draw=none, fill=red!10, forget plot] coordinates {(0.50,0.6961) (0.738,0.6961) (0.738,0.735) (0.50,0.735)} \closedcycle;
+\addplot[draw=none, fill=teal!22, forget plot, domain=0.59890:0.6888, samples=60]
+  {((0.5 + 0.6123724357) * ((0.5 + 0.6123724357)*x/(x + 0.6123724357))) / (((0.5 + 0.6123724357)*x/(x + 0.6123724357)) + 0.6123724357)} -- (axis cs:0.6888,0.50) -- (axis cs:0.59890,0.50) -- cycle;
+
+\addplot[black!75, dashed, thick, domain=0.50:0.738, forget plot] {0.50};
+\node[anchor=north west, align=left, font=\scriptsize, text=black!85] at (axis cs:0.503, 0.496) {Steering threshold\\$v = 1/2$~\cite{Renner2024,ZhangChitambar2024}};
+\node[anchor=east, font=\scriptsize, text=red!65!black, fill=red!10, inner sep=1pt] at (axis cs:0.732, 0.715) {Bell violation $v \approx 0.6961$~\cite{Designolle2023}};
+\draw[black!55, dotted, thick] (axis cs:0.6888, 0.380) -- (axis cs:0.6888, 0.735);
+
+\addplot[green!45!black, dashed, thick, domain=0.57580:0.6888, samples=80]
+  {((0.5 + 1.1160254038) * ((0.5 + 1.1160254038)*x/(x + 1.1160254038))) / (((0.5 + 1.1160254038)*x/(x + 1.1160254038)) + 1.1160254038)};
+\addlegendentry{Ternary opt.\ $U(U(R))$ ($> 0.57519$ at $R_0$; Conj.~\ref{conj:trine})}
+
+\addplot[only marks, mark=star, mark size=4.6pt, green!38!black, line width=1.1pt] coordinates {(0.6888, 0.56095466)};
+\addlegendentry{Tetrahedral-cap $M_{17/20}^2(R_0) > 0.56095$ (certified at $R_0$)}
+
+\addplot[teal!85!black, line width=1.5pt, domain=0.59890:0.6888, samples=80]
+  {((0.5 + 0.6123724357) * ((0.5 + 0.6123724357)*x/(x + 0.6123724357))) / (((0.5 + 0.6123724357)*x/(x + 0.6123724357)) + 0.6123724357)};
+\addlegendentry{Reduced-triangle $F(F(R))$ ($> 0.54529$ at $R_0$; $R \in [0.5989, R_0]$)}
+
+\addplot[violet!75!black, densely dotted, thick, domain=0.6124:0.6888, samples=60]
+  {(0.5 + 1.1160254038)*(x*0.8164965809) / ((x*0.8164965809) + 1.1160254038)};
+\addlegendentry{Single-stage ceiling $U(R\sqrt{2/3})$ ($< 0.54150$ at $R_0$)}
+
+\addplot[blue!55!black, densely dashed, thick, domain=0.50:0.6961, samples=60]
+  {2*x/3};
+\addlegendentry{Two-sided $\sqrt{2/3}$ sim.\ $\frac{2}{3}R$~\cite{Oszmaniec2017} ($< 1/2$)}
+
+\addplot[only marks, mark=o, mark size=2.4pt, green!40!black, thick, forget plot] coordinates {(0.6888, 0.57519236)};
+\addplot[only marks, mark=square*, mark size=1.9pt, teal!85!black, forget plot] coordinates {(0.6888, 0.54529738)};
+\addplot[only marks, mark=square*, mark size=1.8pt, blue!55!black, forget plot] coordinates {(0.6829, 0.455267) (0.68745, 0.4583)};
+\draw[blue!45!black, densely dotted, thin] (axis cs:0.50, 0.41667) -- (axis cs:0.555, 0.41667);
+\node[anchor=west, font=\scriptsize, text=blue!45!black] at (axis cs:0.557, 0.41667) {Barrett~\cite{Barrett2002} ($5/12$)};
+\node[anchor=north, align=center, font=\fontsize{6.1}{7.0}\selectfont, text=blue!55!black, fill=green!6, inner sep=1pt] at (axis cs:0.706, 0.432) {Hirsch~\cite{Hirsch2017} /\\Designolle~\cite{Designolle2023}};
+\draw[->, blue!55!black, thin] (axis cs:0.698, 0.434) -- (axis cs:0.688, 0.453);
+\node[anchor=west, font=\scriptsize, text=green!38!black] at (axis cs:0.694, 0.580) {$0.57519$};
+\node[anchor=west, font=\scriptsize\bfseries, text=green!38!black] at (axis cs:0.694, 0.561) {$0.56095$};
+\node[anchor=west, font=\scriptsize, text=teal!85!black] at (axis cs:0.694, 0.541) {$0.54529$};
+\end{axis}
+\end{tikzpicture}
+\caption{Two-qubit elevation curves $v(R)$ as a function of projective Bell-locality input $R \in [0.50, R_0]$ (\S\ref{subsec:qubit-summary}). Two-sided projective simulation $\frac{2}{3}R$~\cite{Oszmaniec2017} remains strictly below the steering threshold $v = 1/2$, while the two-stage reduced-triangle curve $F(F(R))$ (shaded above $v = 1/2$ across its Theorem~\ref{thm:qubit}-certified domain $[0.59890, R_0]$, where $F(R) \ge 0.55$) reaches $v > 0.545297$ at $R_0 = 0.6888$ and the nearest-face tetrahedral-cap certificate (star, verified at $R_0$ and $R_1$ in \S\ref{subsec:fourth-dir}) achieves $v = M_{17/20}^2(R_0) > 0.56095466$---both surpassing the single-stage shrunk ceiling $U(R\sqrt{2/3})$ ($< 0.541494$ at $R_0$).}
+\label{fig:qubit-curves}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+Our results demonstrate that every full-rank bipartite state on the all-POVM quantum steering boundary whose pure LHS ensembles satisfy a family-uniform $o(\sqrt{r})$ small-overlap regularity condition (including any single shared $L^2(\mathrm{Haar})$ density) lies strictly in the topological interior of the convex set $\LPOVM$ of all-POVM Bell-local states. Operationally, this strictly separates steering from all-POVM Bell nonlocality for both $W_d(\eta)$ and $I_d(\eta)$ in every dimension $d \ge 2$ (for arbitrary setting index sets and standard Borel outcome spaces), while surpassing Werner's $1989$ threshold $\eta = 1 - 1/d$ for \emph{all projective measurements} (arbitrary numbers of settings) in every dimension $d \ge 3$---complementing fixed-setting locality analyses~\cite{CabanMohsin2026,Loubenets2026}. At the same time, our constructions identify sharp structural boundaries that frame five concrete open problems.
+
+\begin{openquestion}[Equality of Projective and All-POVM Bell-Locality Thresholds for Two-Qubit Werner States]\label{oq:equal-power}
+Does the exact all-POVM Bell-nonlocality threshold $v_{\mathrm{POVM}}(2)$ of two-qubit Werner states $W_2(v)$ equal their exact projective Bell-nonlocality threshold $v_{\mathrm{PVM}}(2) \in [0.68925, 0.6961]$ (cf.~\cite{Designolle2023,Eriksson2026,ZhangChitambar2024}), or does there exist a genuinely non-projective Bell inequality violated by a projective-local two-qubit Werner state?
+\end{openquestion}
+Resolving whether $v_{\mathrm{POVM}}(2) = v_{\mathrm{PVM}}(2)$ settles the central open question of whether generalized measurements ever strictly lower the noise resistance of Bell nonlocality for canonical two-qubit symmetric states.
+
+\begin{openquestion}[Single-Copy Bell Locality or Nonlocality of the Two-Qutrit Antisymmetric State]\label{oq:qutrit-anti}
+Does the rank-three normalized two-qutrit antisymmetric state $W_3(1) = (I - F)/6$ admit a single-copy local hidden-variable model for all projective measurements (or all POVMs), or does it violate some multi-setting Bell inequality?
+\end{openquestion}
+Having surpassed Werner's $1989$ bound $2/3$ for $W_3(\eta)$ up to $\eta > 0.68902$, determining whether $W_3(1)$ itself is Bell-local (beyond the fixed two-setting CGLMP scenario of~\cite{CabanMohsin2026}) would decide whether the extremal antisymmetric Werner state in $d = 3$ can remain entirely Bell-local under standard single-copy measurements.
+
+\begin{openquestion}[Dimension-Independent Fractional Separation for All POVMs on Both Sides]\label{oq:highd-povm}
+Does there exist a universal constant $c > 0$ independent of $d$ such that for every dimension $d \ge 3$, the $d$-dimensional Werner state $W_d(\eta)$ is Bell-local for arbitrary POVMs on \emph{both} sides at $\eta = (1 - 1/d) + c/d$ (recovering a uniform constant fraction of the remaining interval $[1 - 1/d, 1]$, as Theorem~\ref{thm:highd} achieves when one party is projective)?
+\end{openquestion}
+In our all-POVM $\times$ all-POVM proof, controlling arbitrarily small Alice effects via POVM-dual whitening introduces a $d^{-7}$ relative factor; eliminating this whitening penalty would reveal whether small POVM effects impose an intrinsic high-dimensional cost on Bell locality or only a proof artifact.
+
+\begin{openquestion}[Sharpness of the $o(\sqrt{r})$ Small-Overlap Regularity Hypothesis]\label{oq:cap-sharp}
+Does Theorem~\ref{thm:interior} extend to full-rank steering-boundary states whose pure LHS ensembles satisfy only the critical small-overlap scaling $\mu\{x : \langle u, x u \rangle < r\} = O(\sqrt{r})$ (such as ensembles supported on a great circle $S^1 \subset S^2$ or on real projective space $\RP^{d-1} \subset \CP^{d-1}$), or does there exist a full-rank bipartite state lying simultaneously on the all-POVM steering boundary and the all-POVM Bell-local boundary?
+\end{openquestion}
+Characterizing whether steering-boundary states with singular or critical-exponent hidden ensembles can touch the Bell-local boundary would complete the geometric picture of the boundary gap between steering and Bell nonlocality in full-rank state space.
+
+\begin{conjecture}[Attainability of the Antipodal--Trine Nested Ceiling $U(U(R))$ for Unrestricted Qubit POVMs]\label{conj:trine}
+For every $R \in [0.55, 0.70]$, the exact one-sided two-branch inclusion $(a_i, v\bvec{b}_i)_i \in (1 - \alpha)H + \alpha P(R)$ holds for \emph{all} finite-outcome qubit POVMs (including genuinely four-direction tetrahedral dual tuples enclosing the origin in their interior) at the antipodal--trine upper bound $v = U(R) = R(\frac{1}{2} + b_{\mathrm{tr}})/(R + b_{\mathrm{tr}})$ with $b_{\mathrm{tr}} = (1 + 2\sqrt{3})/4$ and $\alpha/(1 - \alpha) = b_{\mathrm{tr}}/R$. In particular, starting from $R_0 = 0.6888$, two-stage nested elevation achieves all-POVM Bell locality for $W_2(v)$ at $v = U(U(0.6888)) > 0.57519236$.
+\end{conjecture}
+High-precision numerical optimization (Appendix~\ref{subsec:gpu-explore}) found no negative margin among all sampled configurations (with exact zero attained at the antipodal and equilateral-trine endpoints); proving Conjecture~\ref{conj:trine} would complete the exact analytical characterization of the two-branch qubit elevation protocol and raise the proven lower bound on the two-qubit all-POVM Bell-locality threshold above $0.575$.
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+We also gratefully acknowledge Llu\'{\i}s Eriksson~\cite{Eriksson2026} for making the MIT-licensed $1{,}442$-vertex projective certificate data publicly available.
+
+\appendix
+
+\section{Exact Projective Input, Independent Verification Paths, and Numerical Exploration}\label{app:verify}
+
+\subsection{Certifying the binary projective input \texorpdfstring{$R_0 = 0.6888$}{R0 = 0.6888}}\label{subsec:proj-cert}
+
+Section~\ref{sec:qubit} requires a single whole-sphere binary projective local model for $W_2(v)$ at visibility $R_0 = 0.6888$. We provide a self-contained elementary exact-integer certificate built from the finite target $0.6918$ and sign-response data of Eriksson~\cite{Eriksson2026}, retaining the original MIT license verbatim in the archival supplement. The finite target precedes both residual correction and passage to the full sphere; we supply independent rational geometry and residual checks below, requiring no computer-assisted theorem asserted in~\cite{Eriksson2026}.
+
+For unit axes $u, v \in \R^3$, binary projective measurements on $W_2(R_0)$ have unbiased $\pm 1$ outcomes and correlation $-R_0\, u \cdot v$. It suffices to realize $+R_0\, u \cdot v$ and flip one party's output locally; a simultaneous independent fair sign flip on both sides makes both marginals unbiased without changing the correlation.
+
+\paragraph{\textbf{Rational polytope.}}
+The file \texttt{projective/geometry.json} stores $n = 721$ integer triples scaled by $10^{-12}$, denoted $x_i$, together with three signed permutations of the $721$ antipodal site labels generating a symmetry group of order $120$. Include all $-x_i$ ($1{,}442$ vertices in total). The permutations and face seeds propose $2{,}880$ triangular facets, and every check below operates directly on the rational coordinates without assuming symmetry of the rounded sites. For each of the $2{,}880$ distinct triples $(a, b, c)$, form $N = (b - a) \times (c - a)$, orient $N$ so that $s = N \cdot a > 0$, verify strictly $N \cdot x < s$ for every other vertex $x$ in the list, and check
+\[
+  s^2 \ge r_{\mathrm{in}}^2 \|N\|^2, \qquad r_{\mathrm{in}}^2 = \frac{996557}{1000000}.
+\]
+Clearing denominators reduces all checks to exact integer comparisons. The strict inequalities certify triangular facets and full dimension. By Euler's formula, a three-dimensional polytope with at most $1{,}442$ vertices has at most $2(1442) - 4 = 2{,}880$ facets, so the verified list is exhaustive. Central symmetry and the plane distances certify that the convex hull contains the centered ball of radius $r_{\mathrm{in}}$.
+
+\paragraph{\textbf{Sign matrix.}}
+Read the $5{,}486$ pairs of sign vectors $a_k, b_k \in \{-1, 1\}^n$ and positive integer weights $m_k$ (summing to $10^{12}$) from \texttt{projective/data/cert\_q5\_f12\_6918.json.gz}~\cite{Eriksson2026}, with little-endian bit $1$ encoding $+1$. Starting from $10^{-12}\sum_k m_k a_k b_k^{\mathsf{T}}$, average over simultaneous signed permutations from the verified order-$120$ group and average with the transpose, yielding a convex combination $M$ of rank-one sign products. The first implementation uses unbounded integer bit counts to accumulate weights on disagreements; a second implementation multiplies integer matrices (before division, every partial sum has magnitude at most $240 \cdot 10^{12} < 2^{63}$, and all subsequent squares use arbitrary-precision integers).
+
+\paragraph{\textbf{Residual correction.}}
+With $G_{ij} = x_i \cdot x_j$, both implementations verify
+\[
+  \|0.6918 G - M\|_F^2 \le \frac{1}{1562500} = (0.0008)^2.
+\]
+The convex hull of sign products $a b^{\mathsf{T}}$ contains the unit Frobenius ball: for any matrix $T$, independent uniform sign vectors give $\E[(a^{\mathsf{T}} T b)^2] = \|T\|_F^2$, so by symmetry $\max_{a,b} a^{\mathsf{T}} T b \ge \|T\|_F$, and convex separation proves the inclusion. Consequently $(0.6918 G - M)/0.0008$ is itself a local correlation matrix, and mixing it with $M$ in weights proportional to $0.0008$ and $1$ realizes $0.6918 G / 1.0008$. For any unit axis $u \in S^2$, sampling a signed vertex independently on each side with mean $r_{\mathrm{in}} u$ achieves whole-sphere visibility
+\[
+  \frac{0.6918\, r_{\mathrm{in}}^2}{1.0008} = \frac{1149030221}{1668000000} > 0.6888.
+\]
+White-noise dilution completes the certificate. This is the sole computer-assisted input entering our analytical two-qubit bounds.
+
+\subsection{Independent verification paths}\label{subsec:replay-paths}
+
+The accompanying archive \nolinkurl{werner_check_blind.tar.gz} ($2{,}302{,}525$ bytes, SHA-256 digest {\footnotesize\texttt{c147b799\allowbreak c39f87bf\allowbreak 1ac90b8b\allowbreak d7a19deb\allowbreak cdefa390\allowbreak d6866999\allowbreak 58c27171\allowbreak ecadad30}}) contains the data, a \texttt{SHA256SUMS} manifest, Llu\'{\i}s Eriksson's MIT \texttt{LICENSE}, all verification scripts, and full invocation instructions in \texttt{REPLAY.md}. Three core Python standard-library scripts independently verify the rational qutrit simplex moments~\eqref{eq:qutrit-exact} (\texttt{simplex\_check.py}), the exact-integer projective certificate $R_0 = 0.6888$ of Section~\ref{subsec:proj-cert} (\texttt{projective/plain.py}), and the reduced-triangle two-step benchmark (\texttt{triangle\_rational.py}). Three optional scripts using NumPy and \texttt{python-flint} (Arb) provide independent cross-checks: \texttt{projective/export\_geometry.py} regenerates the $721$ sites directly from the orbit specifications in~\cite{Eriksson2026} (replacing $\sqrt{5}$ in the rational coefficient pairs by $\lfloor 10^{30}\sqrt{5}\rfloor / 10^{30}$ and rounding at scale $10^{12}$), \texttt{projective/check\_input.py} repeats the matrix residual check in NumPy, and \texttt{triangle\_arb.py} runs the $192$-bit Arb benchmark; how \texttt{geometry.json} was generated does not enter the exact integer facet or residual inequalities.
+
+\paragraph{\textbf{Qutrit simplex integration check.}}
+An independent exact-rational script (\texttt{simplex\_check.py}) verifies~\eqref{eq:qutrit-exact} by enumerating the seven nonempty support sets $J \subset \{1, 2, 3\}$ of $C$, intersecting the linear half-planes defining each candidate shift $(\sum_{j \in J} q_j - 1)/|J|$ with $\Delta_2$ in the original coordinates $y^B$, triangulating each polygon, and applying the three-edge-midpoint quadrature rule (exact for all polynomials of degree at most $2$ on a triangle, with the true shift computed at each midpoint as the maximum over all seven candidate shifts). This reproduces zero mean error and both exact rational values in~\eqref{eq:qutrit-exact}, together with sanity checks at $\varepsilon = 0$ and $\varepsilon = 1/8$.
+
+\paragraph{\textbf{Reduced triangle benchmark checks.}}
+Two independent verifiers cross-check the reduced-triangle certificate of Section~\ref{subsec:two-planar} (without the fourth-direction cap improvement of Section~\ref{subsec:fourth-dir}). For ordered nonobtuse angle fractions $x_1 \le x_2 \le x_3$ ($\sum_i x_i = 1$), put
+\[
+  l_i = \sin(\pi x_i)\sqrt{\frac{2}{\sum_j \sin^2(\pi x_j)}}, \qquad
+  \mathfrak{h}_i = \frac{l_i}{8} - \frac{v x_i}{2}, \qquad
+  q_i = \frac{R l_i - v}{2}.
+\]
+Requiring nonnegative $t_i$ summing to $t$ with $\mathfrak{h}_i + t_i q_i \ge 0$ certifies~\eqref{eq:edge-alloc} simultaneously for all dual radii. On each cell, lower bounds on numerator sines, upper bounds on denominator sines, and upper bounds on $x_i$ yield rigorous intervals of admissible $t_i$ (for $x_i \le 1/6$, $\sin(\pi x_i) \ge 3 x_i$ ensures $\mathfrak{h}_i \ge 0$ whenever $v^2 \le 3/8$). The standard-library verifier (\texttt{triangle\_rational.py}) covers the $(x_1, x_3)$ domain by rational rectangles using Machin's identity for $\pi$, degree-$15$/$17$ alternating Taylor series for sine, integer square roots, and inward rounding on a $10^{-10}$ grid. The second verifier (\texttt{triangle\_arb.py}) uses $192$-bit Arb ball arithmetic with exact midpoint subdivision of triangles, finishing by depth $12$ ($19{,}489$ inner and $56{,}587$ outer leaves; \texttt{REPLAY.md} also records a separate $0.5325$ single-stage baseline). Both verify the antipodal condition~\eqref{eq:antipodal} and abort on any unresolved terminal cell (Table~\ref{tab:reduced-bench}).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Elevation stage & Input $R$ & Weight $t$ & Certified $v$ & Verified rectangles & Verified triangles (Arb) \\
+\midrule
+First lift ($G \times B$) & $0.6888$ & $11113/12500$ & $0.5887$ & $9{,}242$ & $19{,}489$ \\
+Second lift ($G \times G$) & $0.5887$ & $5201/5000$ & $0.5451$ & $24{,}472$ & $56{,}587$ \\
+\bottomrule
+\end{tabular}
+\caption{Independent standard-library rational and $192$-bit Arb benchmark cross-checks for the reduced-triangle two-step certificate (distinct from the stronger analytical tetrahedral-cap bound $v > 0.56095466$ of Theorem~\ref{thm:qubit}).}
+\label{tab:reduced-bench}
+\end{table}
+
+\subsection{Numerical evidence for \texorpdfstring{Conjecture~\ref{conj:trine}}{Conjecture 7.5}}\label{subsec:gpu-explore}
+
+To probe whether the antipodal--trine bound $U(R)$ holds for unrestricted four-direction dual tuples with unequal radii, we tested $b_{\mathrm{tr}} = (1 + 2\sqrt{3})/4$, $t = b_{\mathrm{tr}}/R$, and $v = U(R)$ at $R = 0.6888$ and then at $R = U(0.6888) = 0.61674569506429\ldots$, minimizing
+\[
+  \frac{1}{1 + t}\left[\E\max_i\{p_i \cdot X - v r_i\} + \frac{t}{2}\max_{i, j}\{R\|p_i - p_j\| - v(r_i + r_j)\}\right], \qquad X \sim \Unif(S^2),
+\]
+over centered configurations $p_i = r_i u_i$ with mean radius $1$. Each maximizing spherical cell is an intersection of spherical caps $(p_i - p_j)\cdot X \ge v(r_i - r_j)$; clipping its oriented small-circle arcs and applying Stokes' theorem evaluates its normalized first moment via $(8\pi)^{-1}\oint X \times dX$ and its mass via $(4\pi)^{-1}\oint (k \times X)\cdot dX / (1 + k \cdot X)$ (with $k$ an inward cap normal so $-k$ lies outside the cell). Controls included regular planar trines, regular tetrahedra, and independent spherical quadrature.
+
+For each label count ($3$ or $4$) and stage, $8{,}192$ random balanced starts (centered before normalization, with normalized positive radii) underwent $160$ steps of first-order stochastic gradient optimization, checking mass and moment closure at every step. All $865$ evaluations failing a $10^{-8}$ closure tolerance together with the four smallest retained candidates were reevaluated in an independent coordinate frame at $50$ decimal digits (Table~\ref{tab:gpu-conj}). No negative margin was found, while equal-radius antipodal pairs and regular trines attain exact zero. These numerical searches provide strong evidence for Conjecture~\ref{conj:trine} without claiming a proof; the optional search script (\texttt{discovery/sphere\_gpu.py}) and transcript (\texttt{discovery/sample\_output.txt}) are archived separately from the proof checkers.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Labels & Lift stage & Best initially retained & Flagged evaluations & Smallest flagged margin ($50$-digit) \\
+\midrule
+$3$ & First & $5.88\times 10^{-9}$ & $0$ & --- \\
+$3$ & Second & $2.09\times 10^{-8}$ & $0$ & --- \\
+$4$ & First & $1.80\times 10^{-7}$ & $381$ & $2.39\times 10^{-7}$ \\
+$4$ & Second & $3.35\times 10^{-7}$ & $484$ & $2.59\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\caption{High-precision ($50$-digit) reevaluation summary for the numerical search supporting Conjecture~\ref{conj:trine} ($8{,}192$ balanced starts $\times 160$ optimization steps per row).}
+\label{tab:gpu-conj}
+\end{table}
+
+\FloatBarrier
+\begingroup\sloppy
+\begin{thebibliography}{99}
+
+\bibitem{Acin2006}
+A.~Ac\'{\i}n, N.~Gisin, and B.~Toner,
+\emph{Grothendieck's constant and local models for noisy entangled quantum states},
+Phys.\ Rev.\ A \textbf{73} (2006), 062105.
+\href{https://doi.org/10.1103/PhysRevA.73.062105}{doi:10.1103/PhysRevA.73.062105}
+
+\bibitem{Almeida2007}
+M.~L.~Almeida, S.~Pironio, J.~Barrett, G.~T\'oth, and A.~Ac\'{\i}n,
+\emph{Noise robustness of the nonlocality of entangled quantum states},
+Phys.\ Rev.\ Lett.\ \textbf{99} (2007), 040403.
+\href{https://doi.org/10.1103/PhysRevLett.99.040403}{doi:10.1103/PhysRevLett.99.040403}
+
+\bibitem{Augusiak2014}
+R.~Augusiak, M.~Demianowicz, and A.~Ac\'{\i}n,
+\emph{Local hidden-variable models for entangled quantum states},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{47} (2014), 424002.
+\href{https://doi.org/10.1088/1751-8113/47/42/424002}{doi:10.1088/1751-8113/47/42/424002}
+
+\bibitem{Barrett2002}
+J.~Barrett,
+\emph{Nonsequential positive-operator-valued measurements on entangled mixed states do not always violate a Bell inequality},
+Phys.\ Rev.\ A \textbf{65} (2002), 042302.
+\href{https://doi.org/10.1103/PhysRevA.65.042302}{doi:10.1103/PhysRevA.65.042302}
+
+\bibitem{Bell1964}
+J.~S.~Bell,
+\emph{On the Einstein Podolsky Rosen paradox},
+Physics Physique Fizika \textbf{1} (1964), 195--200.
+\href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{doi:10.1103/PhysicsPhysiqueFizika.1.195}
+
+\bibitem{Bene2018}
+E.~Bene and T.~V\'ertesi,
+\emph{Measurement incompatibility does not give rise to Bell violation in general},
+New J.\ Phys.\ \textbf{20} (2018), 013021.
+\href{https://doi.org/10.1088/1367-2630/aa9ca3}{doi:10.1088/1367-2630/aa9ca3}
+
+\bibitem{Brunner2014}
+N.~Brunner, D.~Cavalcanti, S.~Pironio, V.~Scarani, and S.~Wehner,
+\emph{Bell nonlocality},
+Rev.\ Mod.\ Phys.\ \textbf{86} (2014), 419--478.
+\href{https://doi.org/10.1103/RevModPhys.86.419}{doi:10.1103/RevModPhys.86.419}
+
+\bibitem{CabanMohsin2026}
+P.~Caban and M.~Mohsin,
+\emph{Two-qutrit Werner state is always local},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.02997}{arXiv:2610.02997}
+
+\bibitem{Cavalcanti2016}
+D.~Cavalcanti, L.~Guerini, R.~Rabelo, and P.~Skrzypczyk,
+\emph{General method for constructing local hidden variable models for entangled quantum states},
+Phys.\ Rev.\ Lett.\ \textbf{117} (2016), 190401.
+\href{https://doi.org/10.1103/PhysRevLett.117.190401}{doi:10.1103/PhysRevLett.117.190401}
+
+\bibitem{Cavalcanti2017}
+D.~Cavalcanti and P.~Skrzypczyk,
+\emph{Quantum steering: a review with focus on semidefinite programming},
+Rep.\ Prog.\ Phys.\ \textbf{80} (2017), 024001.
+\href{https://doi.org/10.1088/1361-6633/80/2/024001}{doi:10.1088/1361-6633/80/2/024001}
+
+\bibitem{Designolle2023}
+S.~Designolle, G.~Iommazzo, M.~Besan\c{c}on, S.~Knebel, P.~Gel\ss, and S.~Pokutta,
+\emph{Improved local models and new Bell inequalities via Frank--Wolfe algorithms},
+Phys.\ Rev.\ Research \textbf{5} (2023), 043059.
+\href{https://doi.org/10.1103/PhysRevResearch.5.043059}{doi:10.1103/PhysRevResearch.5.043059}
+
+\bibitem{Divianszky2017}
+P.~Divi\'anszky, E.~Bene, and T.~V\'ertesi,
+\emph{Qutrit witness from the Grothendieck constant of order four},
+Phys.\ Rev.\ A \textbf{96} (2017), 012113.
+\href{https://doi.org/10.1103/PhysRevA.96.012113}{doi:10.1103/PhysRevA.96.012113}
+
+\bibitem{Eriksson2026}
+L.~Eriksson,
+\emph{Certified $\mathbb{Q}(\sqrt{5})$ world record for the 3D Grothendieck constant $K_G(3)$ and two-qubit Werner visibility $v_W(2)$},
+GitHub repository (\texttt{cert\_q5\_f12\_6918.json.gz}, commit \texttt{e350709f}, MIT License, 2026).
+\href{https://github.com/lluiseriksson/grothendieck-kg3-record}{github.com/lluiseriksson/grothendieck-kg3-record}
+
+\bibitem{Fine1982}
+A.~Fine,
+\emph{Hidden variables, joint probability, and the Bell inequalities},
+Phys.\ Rev.\ Lett.\ \textbf{48} (1982), 291--295.
+\href{https://doi.org/10.1103/PhysRevLett.48.291}{doi:10.1103/PhysRevLett.48.291}
+
+\bibitem{Hirsch2016}
+F.~Hirsch, M.~T.~Quintino, T.~V\'ertesi, M.~F.~Pusey, and N.~Brunner,
+\emph{Algorithmic construction of local hidden variable models for entangled quantum states},
+Phys.\ Rev.\ Lett.\ \textbf{117} (2016), 190402.
+\href{https://doi.org/10.1103/PhysRevLett.117.190402}{doi:10.1103/PhysRevLett.117.190402}
+
+\bibitem{Hirsch2017}
+F.~Hirsch, M.~T.~Quintino, T.~V\'ertesi, M.~Navascu\'es, and N.~Brunner,
+\emph{Better local hidden variable models for two-qubit Werner states and an upper bound on the Grothendieck constant $K_G(3)$},
+Quantum \textbf{1} (2017), 3.
+\href{https://doi.org/10.22331/q-2017-04-25-3}{doi:10.22331/q-2017-04-25-3}
+
+\bibitem{Hirsch2018}
+F.~Hirsch, M.~T.~Quintino, and N.~Brunner,
+\emph{Quantum measurement incompatibility does not imply Bell nonlocality},
+Phys.\ Rev.\ A \textbf{97} (2018), 012129.
+\href{https://doi.org/10.1103/PhysRevA.97.012129}{doi:10.1103/PhysRevA.97.012129}
+
+\bibitem{Jones2007}
+S.~J.~Jones, H.~M.~Wiseman, and A.~C.~Doherty,
+\emph{Entanglement, Einstein--Podolsky--Rosen correlations, Bell nonlocality, and steering},
+Phys.\ Rev.\ A \textbf{76} (2007), 052116.
+\href{https://doi.org/10.1103/PhysRevA.76.052116}{doi:10.1103/PhysRevA.76.052116}
+
+\bibitem{Kechris1995}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics, vol.~156, Springer-Verlag, New York, 1995.
+\href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}
+
+\bibitem{Krivine1979}
+J.-L.~Krivine,
+\emph{Constantes de Grothendieck et fonctions de type positif sur les sph\`eres},
+Adv.\ Math.\ \textbf{31} (1979), 16--30.
+\href{https://doi.org/10.1016/0001-8708(79)90017-3}{doi:10.1016/0001-8708(79)90017-3}
+
+\bibitem{Loubenets2026}
+E.~R.~Loubenets,
+\emph{New bound on $S_1 \times S_2$-setting Bell locality of a nonseparable Werner state},
+preprint (2026).
+\href{https://arxiv.org/abs/2607.18050}{arXiv:2607.18050}
+
+\bibitem{Oszmaniec2017}
+M.~Oszmaniec, L.~Guerini, P.~Wittek, and A.~Ac\'{\i}n,
+\emph{Simulating positive-operator-valued measures with projective measurements},
+Phys.\ Rev.\ Lett.\ \textbf{119} (2017), 190501.
+\href{https://doi.org/10.1103/PhysRevLett.119.190501}{doi:10.1103/PhysRevLett.119.190501}
+
+\bibitem{Quintino2015}
+M.~T.~Quintino, T.~V\'ertesi, D.~Cavalcanti, R.~Augusiak, M.~Demianowicz, A.~Ac\'{\i}n, and N.~Brunner,
+\emph{Inequivalence of entanglement, steering, and Bell nonlocality for general measurements},
+Phys.\ Rev.\ A \textbf{92} (2015), 032107.
+\href{https://doi.org/10.1103/PhysRevA.92.032107}{doi:10.1103/PhysRevA.92.032107}
+
+\bibitem{Renner2024}
+M.~J.~Renner,
+\emph{Compatibility of generalized noisy qubit measurements},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 250202.
+\href{https://doi.org/10.1103/PhysRevLett.132.250202}{doi:10.1103/PhysRevLett.132.250202}
+
+\bibitem{Ruddiman2026}
+J.~Ruddiman,
+\emph{Exact POVM steering bound for two-qutrit isotropic states},
+GitHub repository (commit \texttt{4333415}, December 2026).
+\href{https://github.com/JacobRuddiman/qutrit-iso-steering}{github.com/JacobRuddiman/qutrit-iso-steering}
+
+\bibitem{Schrodinger1935}
+E.~Schr\"odinger,
+\emph{Discussion of probability relations between separated systems},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{31} (1935), 555--563.
+\href{https://doi.org/10.1017/S0305004100013554}{doi:10.1017/S0305004100013554}
+
+\bibitem{Uola2020}
+R.~Uola, A.~C.~S.~Costa, H.~C.~Nguyen, and O.~G\"uhne,
+\emph{Quantum steering},
+Rev.\ Mod.\ Phys.\ \textbf{92} (2020), 015001.
+\href{https://doi.org/10.1103/RevModPhys.92.015001}{doi:10.1103/RevModPhys.92.015001}
+
+\bibitem{Vertesi2008}
+T.~V\'ertesi,
+\emph{More efficient Bell inequalities for Werner states},
+Phys.\ Rev.\ A \textbf{78} (2008), 032112.
+\href{https://doi.org/10.1103/PhysRevA.78.032112}{doi:10.1103/PhysRevA.78.032112}
+
+\bibitem{Werner1989}
+R.~F.~Werner,
+\emph{Quantum states with Einstein--Podolsky--Rosen correlations admitting a hidden-variable model},
+Phys.\ Rev.\ A \textbf{40} (1989), 4277--4281.
+\href{https://doi.org/10.1103/PhysRevA.40.4277}{doi:10.1103/PhysRevA.40.4277}
+
+\bibitem{Werner2017OQP39}
+R.~F.~Werner,
+\emph{Steering bound for qubits and POVMs},
+Open Quantum Problems List, Problem~39, IQOQI Vienna (posted 2017; solved 2024 by Y.~Zhang, E.~Chitambar, and M.~Renner).
+\href{https://oqp.iqoqi.oeaw.ac.at/steering-bound-for-qubits-and-povms/}{oqp.iqoqi.oeaw.ac.at/steering-bound-for-qubits-and-povms}
+
+\bibitem{Wiseman2007}
+H.~M.~Wiseman, S.~J.~Jones, and A.~C.~Doherty,
+\emph{Steering, entanglement, nonlocality, and the Einstein--Podolsky--Rosen paradox},
+Phys.\ Rev.\ Lett.\ \textbf{98} (2007), 140402.
+\href{https://doi.org/10.1103/PhysRevLett.98.140402}{doi:10.1103/PhysRevLett.98.140402}
+
+\bibitem{ZhangChen2026}
+Y.-X.~Zhang and J.-L.~Chen,
+\emph{Exact POVM steering bound for high-dimensional Werner states},
+preprint (2026).
+\href{https://arxiv.org/abs/2612.03902}{arXiv:2612.03902}
+
+\bibitem{ZhangChitambar2024}
+Y.~Zhang and E.~Chitambar,
+\emph{Exact steering bound for two-qubit Werner states},
+Phys.\ Rev.\ Lett.\ \textbf{132} (2024), 250201.
+\href{https://doi.org/10.1103/PhysRevLett.132.250201}{doi:10.1103/PhysRevLett.132.250201}
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
