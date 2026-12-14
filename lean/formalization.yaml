@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: Sharp two-branch elevation of binary qubit models to regular trines
+  description: >-
+    For the two-qubit Werner correlations Lean proves the exact optimum
+    of the two-branch simulation in Section 6 for all binary projective
+    settings and all regular equal-weight trines. At projective visibility
+    0.55 ≤ R ≤ 0.70 the greatest common visibility is
+    U(R) = R(1/2+b)/(R+b), with b = (1+2√3)/4. The two resources are
+    a common radial sample with a directional Born response and convex
+    mixtures of relabelled binary projectives. Lean proves the optimum
+    directly and transfers any supplied compatible binary local model
+    at R to this visibility. Asymmetric three-outcome and unrestricted
+    coplanar settings on the lifted side are outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math.PR]
+  msc2020: [81P45, 81P15, 60D05]
+sources:
+- title: Werner and Isotropic States Separate Quantum Steering from General-Measurement Bell Nonlocality in Every Dimension
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25158337
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25158337
+  relationship: formalizes
+  note: >-
+    Version 1.02, Theorem 1.4 and Sections 6.1–6.4, especially lines
+    268–281, 778–810 and 836–852. Binary projectives and regular trines
+    suffice for the upper bound. The proof constructs the matching lift
+    on exactly these settings.
+- title: Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model
+  authors: [Reinhard F. Werner]
+  id: 10.1103/PhysRevA.40.4277
+  type: paper
+  location: https://doi.org/10.1103/PhysRevA.40.4277
+  relationship: background
+  note: Origin of the family of states and its projective hidden-variable model.
+- title: Simulating Positive-Operator-Valued Measures with Projective Measurements
+  authors: [Michał Oszmaniec, Leonardo Guerini, Peter Wittek, Antonio Acín]
+  id: 10.1103/PhysRevLett.119.190501
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.119.190501
+  relationship: background
+  note: Background on simulation by randomizing and relabelling projective measurements.
+status:
+  completeness: partial
+  scope: >-
+    QubitLift.sharp_trine_lift is the sole comparison. It proves the radial
+    normalization, validity of Bob's radial responses for every finite
+    qubit measurement, attainment with one setting-independent mixing
+    weight, transfer and the matching upper bound. Neither extremal
+    statement assumes a starting model. RegistrySolution and the library
+    have no open proofs or custom axioms. RegistryChallenge contains one
+    comparison placeholder. Twelve supporting declarations cover selected
+    analytical and numerical arguments under their stated hypotheses.
+    The comparison imports none of those results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction OpenAI Codex wrote the sharp
+      binary and trine theorem, proof and comparison. Google Gemini
+      wrote the supporting library. Separate OpenAI Codex and Google
+      Gemini sessions independently reviewed the statement and its
+      scope. No human review is claimed.
+fidelity:
+  divergences: >-
+    The proof works with the qubit effect coefficients and Werner
+    statistics directly. Alice can use a full radial sample in real
+    three-space. Bob uses its direction, set to zero at the origin.
+    The density is proportional to the radius times exp(−radius²),
+    so its direction has the uniform sphere law. Lean computes the
+    needed moments directly. The transfer treats responses measurable
+    for each setting and expresses the joint law as a weighted sum
+    of two integrals. There is no joint measurability claim in the
+    settings. Sharpness concerns this scheme only. The comparison
+    excludes asymmetric ternary, arbitrary coplanar and general Alice
+    measurements, repeated lifts, numerical certification of a starting
+    model, higher dimensions and the general steering separation.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Independent sessions checked the frames, common branch weight,
+    relabelling freedom, ordering of local responses, joint statistics
+    and scope of the optimality assertion against Theorem 1.4 and Section 6.
+alignment:
+  namespace: QubitLift
+  statements:
+  - source: >-
+      Let 0.55 ≤ R ≤ 0.70. For n = 2 or 3 let u_i be unit vectors
+      in real three-space with sum zero. Alice's effects have mass
+      1/n and vectors u_i/n. The law with Lebesgue density
+      ‖x‖ exp(−‖x‖²)/(2π) has mass one. For every finite Bob measurement
+      with ‖d_j‖ ≤ c_j, masses summing to one and vectors summing to
+      zero, c_j − direction(x)·d_j are valid response probabilities.
+      With one weight α in [0,1] common to all frames, mix the radial
+      branch of weight 1−α and convex combinations of binary projectives
+      at R of weight α, allowing either sign any label. The largest v
+      reproducing (c−v u_i·d)/n for all scalar c and vector d is
+      R(1/2+b)/(R+b), b = (1+2√3)/4. At the optimum, on any probability
+      space with measurable unit-axis plus responses F_z in [0,1],
+      Alice's two probability responses work simultaneously for every
+      measurable Bob response g in [0,1] with mean c and
+      E[F_z g] = (c−R z·d)/2 for every unit z.
+    lean: QubitLift.sharp_trine_lift
+    module: RegistryChallenge
+    status: proved

@@ -1,0 +1,34 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import WernerSteeringBell
+import RegistrySolution
+
+#check @QubitLift.sharp_trine_lift
+#print axioms QubitLift.sharp_trine_lift
+
+#print axioms WernerSteeringBell.t01_steering_thresholds_and_gaussian_update
+#print axioms WernerSteeringBell.t02_topological_interiority_and_asymptotic_gain
+#print axioms WernerSteeringBell.t03_whitening_spectral_and_dual_bound
+#print axioms WernerSteeringBell.t04_clipping_repair_and_krivine_mixture
+#print axioms WernerSteeringBell.t05_conditional_haar_moment_bound
+#print axioms WernerSteeringBell.t06_highd_uniform_and_qutrit_bounds
+#print axioms WernerSteeringBell.t07_qutrit_simplex_projection_and_moments
+#print axioms WernerSteeringBell.t08_qutrit_analytic_cancellation_visibility
+#print axioms WernerSteeringBell.t09_qubit_inclusion_duality_and_four_vertex
+#print axioms WernerSteeringBell.t10_qubit_sharp_planar_certificates
+#print axioms WernerSteeringBell.t11_qubit_tetrahedral_cap_certificate
+#print axioms WernerSteeringBell.t12_qubit_certified_hierarchy_and_frobenius_ball
+
+#check @WernerSteeringBell.t01_steering_thresholds_and_gaussian_update
+#check @WernerSteeringBell.t02_topological_interiority_and_asymptotic_gain
+#check @WernerSteeringBell.t03_whitening_spectral_and_dual_bound
+#check @WernerSteeringBell.t04_clipping_repair_and_krivine_mixture
+#check @WernerSteeringBell.t05_conditional_haar_moment_bound
+#check @WernerSteeringBell.t06_highd_uniform_and_qutrit_bounds
+#check @WernerSteeringBell.t07_qutrit_simplex_projection_and_moments
+#check @WernerSteeringBell.t08_qutrit_analytic_cancellation_visibility
+#check @WernerSteeringBell.t09_qubit_inclusion_duality_and_four_vertex
+#check @WernerSteeringBell.t10_qubit_sharp_planar_certificates
+#check @WernerSteeringBell.t11_qubit_tetrahedral_cap_certificate
+#check @WernerSteeringBell.t12_qubit_certified_hierarchy_and_frobenius_ball
