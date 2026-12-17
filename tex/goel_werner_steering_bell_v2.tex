@@ -56,13 +56,21 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.35\baselineskip}
 
 \begin{abstract}
-We prove that quantum steering and Bell nonlocality under general quantum measurements (POVMs) strictly separate inside both the bipartite Werner and isotropic families in every local dimension $d \ge 2$. More generally, every full-rank bipartite state on the general-measurement steering boundary whose pure local hidden-state ensembles do not concentrate excessively near hyperplanes lies strictly in the interior of the Bell-local set; compact unitary averaging yields threshold-free separation for both symmetric families without requiring prior knowledge of the unknown higher-dimensional isotropic steering thresholds. Quantitatively, explicit single-copy local hidden-variable models surpass Werner's $1989$ bound $1 - 1/d$ in every $d \ge 3$ by a uniform fraction at least $1/882$ of the remaining interval $[1 - 1/d, 1]$ for projective-versus-general measurements (and by an explicit positive margin for general measurements on both sides). We also construct a purely analytic two-qutrit projective model past $0.689$, and elevate two-qubit general-measurement Bell locality from visibility $1/2$ to above $0.5609$.
+We prove that quantum steering and Bell nonlocality under general quantum measurements (POVMs) strictly separate inside both the bipartite Werner and isotropic families in every local dimension $d \ge 2$. More generally, every full-rank bipartite state on the general-measurement steering boundary whose pure local hidden-state ensembles do not concentrate excessively near hyperplanes lies strictly in the interior of the Bell-local set; compact unitary averaging yields threshold-free separation for both symmetric families without requiring prior knowledge of the unknown higher-dimensional isotropic steering thresholds. Quantitatively, explicit single-copy local hidden-variable models surpass Werner's $1989$ bound $1 - 1/d$ in every $d \ge 3$ by a uniform fraction at least $1/882$ of the remaining interval $[1 - 1/d, 1]$ for projective-versus-general measurements (and by an explicit positive margin for general measurements on both sides). We also construct a purely analytic two-qutrit projective model past $0.689$, and elevate two-qubit general-measurement Bell locality from visibility $1/2$ to above $0.5609$. Several steps of the proofs are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\begin{list}{\textbullet}{\setlength{\leftmargin}{1.05em}\setlength{\labelwidth}{0.6em}\setlength{\labelsep}{0.45em}\setlength{\topsep}{0.5pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0.2pt}\setlength{\parsep}{0pt}}
+\item 2026-12-13, 15:29:04 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_werner-isotropic-steering-bell}).
+\item 2026-12-13, 15:29:10 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25158338}{doi:10.5281/zenodo.25158338} (latest version at \href{https://doi.org/10.5281/zenodo.25158337}{doi:10.5281/zenodo.25158337}).
+\item 2026-12-13, 15:32:57 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01720v1}{hexagon:2612.01720v1} (published live at 16:30:47 UTC the same day).
+\item 2026-12-14, 04:29:21 UTC --- Lean 4 formalization (GitHub tag \texttt{v2.01}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_werner-isotropic-steering-bell/tree/v2.01/lean}).
+\end{list}}
+\footnotetext[2]{Several steps of the proofs in this paper are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_werner-isotropic-steering-bell/tree/v2.01/lean}). Details: the compared theorem concerns the one-sided two-branch inclusion~\eqref{eq:qubit-incl} of Section~\ref{subsec:qubit-inclusion}, restricted to binary projective measurements and regular equal-weight trines on Alice's side, in every orientation. For $0.55 \le R \le 0.70$ it proves that $U(R)$ is the largest visibility for which this inclusion holds on these settings with one setting-independent weight, and that at $U(R)$ the joint probabilities of any supplied binary local model at visibility $R$ transfer to these settings (cf.\ Section~\ref{subsec:two-planar} and Theorem~\ref{thm:qubit}). A supporting library proves analytical components of all four main theorems and of Corollary~\ref{cor:pvm-general} (integrals, threshold formulas, moment estimates, allocation certificates and numerical bounds). The quantum local models themselves, the conditional Haar construction, the Gaussian realization of signs, the measure-theoretic and convex-separation steps, the spherical Voronoi integration, the lift to asymmetric three-outcome, coplanar and general measurements, and the finite projective certificate of Appendix~\ref{app:verify} remain outside the formalization; Conjecture~\ref{conj:trine} remains open.}
 
 \section{Introduction and Summary of Main Results}\label{sec:intro}
 
@@ -1134,7 +1142,7 @@ High-precision numerical optimization (Appendix~\ref{subsec:gpu-explore}) found 
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 We also gratefully acknowledge Llu\'{\i}s Eriksson~\cite{Eriksson2026} for making the MIT-licensed $1{,}442$-vertex projective certificate data publicly available.
 
