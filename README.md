@@ -1,17 +1,17 @@
 # Werner and Isotropic States Separate Quantum Steering from General-Measurement Bell Nonlocality in Every Dimension
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (First version: December 13, 2026; This version: December 17, 2026)  
-**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25158337](https://doi.org/10.5281/zenodo.25158337) ([v2: 10.5281/zenodo.25349545](https://doi.org/10.5281/zenodo.25349545)) | [Hexagon 2612.01720](https://hexagonmath.org/2612.01720)
+**Version:** `v3` (First version: December 13, 2026; This version: December 20, 2026; registry link added; mathematics unchanged)  
+**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25158337](https://doi.org/10.5281/zenodo.25158337) ([v3: 10.5281/zenodo.25452019](https://doi.org/10.5281/zenodo.25452019)) | [Hexagon 2612.01720](https://hexagonmath.org/2612.01720)
 
 ## Abstract
 
-We prove that quantum steering and Bell nonlocality under general quantum measurements (POVMs) strictly separate inside both the bipartite Werner and isotropic families in every local dimension d ≥ 2. More generally, every full-rank bipartite state on the general-measurement steering boundary whose pure local hidden-state ensembles do not concentrate excessively near hyperplanes lies strictly in the interior of the Bell-local set; compact unitary averaging yields threshold-free separation for both symmetric families without requiring prior knowledge of the unknown higher-dimensional isotropic steering thresholds. Quantitatively, explicit single-copy local hidden-variable models surpass Werner's 1989 bound 1 − 1/d in every d ≥ 3 by a uniform fraction at least 1/882 of the remaining interval [1 − 1/d, 1] for projective-versus-general measurements (and by an explicit positive margin for general measurements on both sides). We also construct a purely analytic two-qutrit projective model past 0.689, and elevate two-qubit general-measurement Bell locality from visibility 1/2 to above 0.5609. Several steps of the proofs are verified in Lean.
+We prove that quantum steering and Bell nonlocality under general quantum measurements (POVMs) strictly separate inside both the bipartite Werner and isotropic families in every local dimension d ≥ 2. More generally, every full-rank bipartite state on the general-measurement steering boundary whose pure local hidden-state ensembles do not concentrate excessively near hyperplanes lies strictly in the interior of the Bell-local set; compact unitary averaging yields threshold-free separation for both symmetric families without requiring prior knowledge of the unknown higher-dimensional isotropic steering thresholds. Quantitatively, explicit single-copy local hidden-variable models surpass Werner's 1989 bound 1 − 1/d in every d ≥ 3 by a uniform fraction at least 1/882 of the remaining interval [1 − 1/d, 1] for projective-versus-general measurements (and by an explicit positive margin for general measurements on both sides). We also construct a purely analytic two-qutrit projective model past 0.689, and elevate two-qubit general-measurement Bell locality from visibility 1/2 to above 0.5609. Key deductions and supporting results are verified in Lean.
 
 ## Contents
 
-- `paper/goel_werner_steering_bell_v2.pdf` — compiled preprint PDF (`v2`, 29 pages; MD5 `6fa22f4a47fdb412757208c7827378c5`).
-- `tex/goel_werner_steering_bell_v2.tex` — standalone single-file LaTeX source with all figures inlined (compiles cleanly with `pdflatex`; MD5 `2c50d8e1dd383843afcfe9f1412ae512`).
+- `paper/goel_werner_steering_bell_v3.pdf` — compiled preprint PDF (`v3`, 29 pages; MD5 `cf432ba6cbae0d2c3ecf198a3afd12ab`).
+- `tex/goel_werner_steering_bell_v3.tex` — standalone single-file LaTeX source with all figures inlined (compiles cleanly with `pdflatex`; MD5 `f0fd91d8e74ca3d1669e297e19cb1db7`).
 - `supplement/werner_check_blind.tar.gz` — exact frozen verification archive (unchanged from version 1).
 - `verification/` — the same archive unpacked: verification scripts, `SHA256SUMS`, `REPLAY.md`, and `projective/data/` including Lluís Eriksson's MIT `LICENSE` preserved verbatim.
 - `SHA256SUMS` — SHA-256 checksums for all tracked repository files.
@@ -28,7 +28,7 @@ See `verification/REPLAY.md` and Appendix A of the paper for deterministic verif
 
 ## Formal Verification Companion
 
-Several steps of the proofs are formalized in Lean 4 at the tagged companion [`tree/v2.01/lean`](https://github.com/david44hello/paper_werner-isotropic-steering-bell/tree/v2.01/lean) (Apache-2.0; zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`). The compared theorem gives the sharp two-branch elevation of binary qubit models to regular trines (Theorem 1.4, Sections 6.1–6.4); twelve supporting declarations cover analytical components of the other results. See `lean/WHAT_TO_READ.md` at that tag for the exact scope.
+Key deductions and supporting results are formalized in Lean 4 at the tagged companion [`tree/v2.01/lean`](https://github.com/david44hello/paper_werner-isotropic-steering-bell/tree/v2.01/lean) (Apache-2.0; zero custom axioms; checked locally with `lake comparator` using `nanoda 0.4.32` and registered on Palomar at [`PALOMAR-2026-12-18-000034`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000034&version=1)). The compared theorem gives the sharp two-branch elevation of binary qubit models to regular trines (Theorem 1.4, Sections 6.1–6.4); twelve supporting declarations cover analytical components of the other results. See `lean/README.md` and `lean/CLAIM_MAP.tsv` at that tag for the exact scope.
 
 ## Rights & Third-Party License
 
