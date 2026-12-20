@@ -35,3 +35,15 @@ Key deductions and supporting results are formalized in Lean 4 at the tagged com
 - `paper/` and `tex/`: Copyright © Dave Goel 2026–now. All rights reserved.
 - Formal verification code (tag `v2.01`): Licensed under the Apache License, Version 2.0 (see `LICENSE` at tag `v2.01`).
 - `verification/projective/data/cert_q5_f12_6918.json.gz` and `verification/projective/data/LICENSE` (also inside `supplement/werner_check_blind.tar.gz`): Derived from Lluís Eriksson's publicly available polytope certificate data, distributed under the original MIT License preserved verbatim at `verification/projective/data/LICENSE`.
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (32 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 14:07:23 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 14:07 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
