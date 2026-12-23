@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 04:11:47 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `e6292f935e4bd5367bf7614d6986c6cd09513a17620a79a63f80105d853cc3ca`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 04:11:41 UTC** (signed by DigiCert, serial `0x0A1CC44ACBD6EE52C79326C7DB9EF251`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 04:11 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981274 at 2026-12-23 04:28:17 UTC** (block hash `00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `e6292f935e4bd5367bf7614d6986c6cd09513a17620a79a63f80105d853cc3ca`) at **`2026-12-23 04:11:41 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `werner_isotropic_steering_bell_v4_frozen.pdf.tsr` certifies `werner_isotropic_steering_bell_v4_frozen.pdf` (SHA-256 `0a2253b849b5d674a899468ca4d6d5eb65a46d7525283a94c7ba790827912677`) at **`2026-12-23 04:11:41 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `e6292f935e4bd5367bf7614d6986c6cd09513a17620a79a63f80105d853cc3ca`) — **Pending Bitcoin confirmation — submitted 2026-12-23 04:11 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `werner_isotropic_steering_bell_v4_frozen.pdf.ots` certifies `werner_isotropic_steering_bell_v4_frozen.pdf` (SHA-256 `0a2253b849b5d674a899468ca4d6d5eb65a46d7525283a94c7ba790827912677`) — **Pending Bitcoin confirmation — submitted 2026-12-23 04:11 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `e6292f935e4bd5367bf7614d6986c6cd09513a17620a79a63f80105d853cc3ca`) — **Confirmed in Bitcoin block #981274 at `2026-12-23 04:28:17 UTC`** (block `00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306`).
+- **OpenTimestamps (`.ots`):** `werner_isotropic_steering_bell_v4_frozen.pdf.ots` certifies `werner_isotropic_steering_bell_v4_frozen.pdf` (SHA-256 `0a2253b849b5d674a899468ca4d6d5eb65a46d7525283a94c7ba790827912677`) — **Confirmed in Bitcoin block #981274 at `2026-12-23 04:28:17 UTC`** (block `00000000000000000001b62aac61b452bda937f6c23588d9a92f26a895c3c306`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25551204
